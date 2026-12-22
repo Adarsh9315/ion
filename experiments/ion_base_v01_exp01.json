@@ -1,0 +1,76 @@
+{
+  "model_config": {
+    "name": "ion-30m-v0.1",
+    "vocab_size": 16000,
+    "context_length": 512,
+    "d_model": 512,
+    "n_layers": 6,
+    "n_heads": 8,
+    "n_kv_heads": 8,
+    "d_ff": 1664,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "bias": false,
+    "tie_word_embeddings": true,
+    "init_std": 0.02
+  },
+  "parameter_counts": {
+    "total_parameters": 29825536,
+    "trainable_parameters": 29825536,
+    "non_embedding_parameters": 21633536,
+    "embedding_parameters": 8192000,
+    "lm_head_parameters": 0,
+    "transformer_blocks_parameters": 21633024,
+    "final_norm_parameters": 512,
+    "tied_embeddings": true
+  },
+  "train_config": {
+    "seed": 42,
+    "micro_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "max_steps": 300,
+    "learning_rate": 0.0006,
+    "min_learning_rate": 6e-05,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "mixed_precision": "auto",
+    "eval_interval": 100,
+    "eval_steps": 20,
+    "log_interval": 10,
+    "save_interval": 250,
+    "max_vram_gb": 7.5,
+    "max_temp_c": 88
+  },
+  "summary": {
+    "start_step": 0,
+    "end_step": 300,
+    "final_train_loss": 3.116938352584839,
+    "final_val_loss": 4.702900290489197,
+    "best_val_loss": 4.702900290489197,
+    "elapsed_sec": 79.34,
+    "peak_vram_mb": 2042.4,
+    "gpu_temp_c": 84
+  },
+  "samples": [
+    {
+      "prompt": "Thermodynamics is the branch of physics",
+      "output": "Thermodynamics is the branch of physics or computer science, but with a system of thermodynamics. For example, the study of mathematics is a system that is an application of the mathematical structure of a mathematical system. In the study of methods and biology are many problems, the structure of physics and the study of computer science and physics. This is, it is used"
+    },
+    {
+      "prompt": "def parse_config(",
+      "output": "def parse_config(self, *, *, args, exc_value):\n        \"\"\"Helper method to be a path.\n        \"\"\"\n        if isinstance(node, types.):\n            return False\n        elif isinstance(self, types.readline):\n            return result\n        try:\n"
+    },
+    {
+      "prompt": "In mathematics, a linear",
+      "output": "In mathematics, a linear algebra was developed for the study of a mathematical model. In 19th century, for example, the theory of calculus. In the 18th century, the \"the first-equilibriumth century, and many mathematical results in physics; the study of the study of the work and the study of mathematics.\n"
+    },
+    {
+      "prompt": "La physique est",
+      "output": "La physique est dére de la mécanique en 2005, 1989, 1984 p. (ISBN 978-2-387-082-8-3).\nRour, Jin, John Su, MGu et M. (ISBN 978-2-7056"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+# ION Base v0.1 — ~30M Parameter Decoder-Only Transformer Configuration
+model:
+  name: "ion-30m-v0.1"
+  vocab_size: 16000
+  context_length: 512
+  d_model: 512
+  n_layers: 6
+  n_heads: 8
+  n_kv_heads: 8
+  d_ff: 1664          # SwiGLU hidden dim (multiple of 128); ~29.83M total params with tied embeddings
+  rope_theta: 10000.0
+  rms_norm_eps: 1.0e-6
+  dropout: 0.0
+  bias: false
+  tie_word_embeddings: true
+  init_std: 0.02
+
+tokenizer:
+  vocab_size: 16000
+  special_tokens:
+    pad: "<|pad|>"
+    unk: "<|unk|>"
+    bos: "<|bos|>"
+    eos: "<|eos|>"
+
+training:
+  seed: 42
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4   # Effective batch = 32 sequences * 512 tokens = 16,384 tokens/step
+  max_steps: 1000
+  learning_rate: 6.0e-4
+  min_learning_rate: 6.0e-5
+  warmup_steps: 100
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  mixed_precision: "auto"          # Prefers bf16 if supported on Ampere (RTX 3070), else fp16
+  eval_interval: 100
+  eval_steps: 20
+  log_interval: 10
+  save_interval: 250
+  max_vram_gb: 7.5

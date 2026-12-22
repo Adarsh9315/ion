@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+checkpoints/*.pt
+checkpoints/*.safetensors
+logs/*.log
+logs/*.jsonl
+datasets/raw/
+datasets/processed/*.bin
+datasets/processed/*.npy
+.DS_Store

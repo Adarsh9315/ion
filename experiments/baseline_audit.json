@@ -1,0 +1,119 @@
+{
+  "corpus": {
+    "raw_records": 1182,
+    "unique_docs": 1182,
+    "duplicates_removed": 0,
+    "train_docs": 1064,
+    "val_docs": 118,
+    "char_len_min": 120,
+    "char_len_median": 1351.0,
+    "char_len_max": 10085,
+    "word_len_median": 195.0
+  },
+  "leakage_and_separation": {
+    "exact_doc_hash_overlap": 0,
+    "unique_train_sources": 57,
+    "unique_val_sources": 47,
+    "shared_sources_between_train_and_val": 47,
+    "val_docs_with_ge_20pct_5gram_overlap": 6,
+    "val_mean_5gram_overlap_ratio": 0.0347,
+    "val_max_5gram_overlap_ratio": 0.625
+  },
+  "tokenizer_fertility": {
+    "general": {
+      "docs": 239,
+      "tokens": 77414,
+      "tokens_per_word": 1.433,
+      "chars_per_token": 4.565
+    },
+    "math": {
+      "docs": 126,
+      "tokens": 32860,
+      "tokens_per_word": 1.438,
+      "chars_per_token": 4.528
+    },
+    "multilingual": {
+      "docs": 167,
+      "tokens": 63279,
+      "tokens_per_word": 2.773,
+      "chars_per_token": 2.934
+    },
+    "programming": {
+      "docs": 433,
+      "tokens": 236902,
+      "tokens_per_word": 2.374,
+      "chars_per_token": 3.552
+    },
+    "reasoning": {
+      "docs": 65,
+      "tokens": 16823,
+      "tokens_per_word": 1.329,
+      "chars_per_token": 4.893
+    },
+    "science": {
+      "docs": 152,
+      "tokens": 37673,
+      "tokens_per_word": 1.383,
+      "chars_per_token": 4.759
+    }
+  },
+  "vocabulary_utilization": {
+    "vocab_size": 16000,
+    "train_tokens": 415359,
+    "val_tokens": 51956,
+    "used_in_train": 14995,
+    "used_in_train_pct": 93.72,
+    "unused_in_train": 1005,
+    "hapax_in_train": 753,
+    "used_in_val": 7191,
+    "used_in_either": 15106,
+    "val_token_ids_unseen_in_train": 111,
+    "val_unseen_token_occurrences": 281
+  },
+  "training_and_overfitting": {
+    "first_train_loss": 9.75804,
+    "final_train_loss": 3.11694,
+    "final_train_ppl": 22.58,
+    "eval_trajectory": [
+      {
+        "step": 100,
+        "train_loss": 4.92143,
+        "val_loss": 5.23695,
+        "gap": 0.3155,
+        "val_ppl": 188.1
+      },
+      {
+        "step": 200,
+        "train_loss": 4.06252,
+        "val_loss": 4.77353,
+        "gap": 0.711,
+        "val_ppl": 118.34
+      },
+      {
+        "step": 300,
+        "train_loss": 3.11694,
+        "val_loss": 4.7029,
+        "gap": 1.586,
+        "val_ppl": 110.27
+      }
+    ],
+    "effective_epochs": 11.83
+  },
+  "gpu_and_throughput": {
+    "temp_min_c": 62,
+    "temp_max_c": 87,
+    "temp_mean_c": 81.4,
+    "vram_alloc_mb": 607.6,
+    "vram_peak_mb": 2042.4,
+    "elapsed_sec": 78.85,
+    "steps_per_sec": 3.8,
+    "tokens_per_sec": 62336.1
+  },
+  "checkpoint_reproducibility": {
+    "best_ckpt_step": 300,
+    "latest_ckpt_step": 300,
+    "max_forward_logit_diff": 0.0,
+    "deterministic_greedy_match": true,
+    "greedy_sample": "Thermodynamics is a set of the study of the study of the study of the study of the study of the study of the study of mathematics, and the study of mathematics,"
+  }
+}

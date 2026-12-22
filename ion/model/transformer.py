@@ -56,28 +56,36 @@ def apply_rope(
     x: torch.Tensor,
     cos: torch.Tensor,
     sin: torch.Tensor,
+    pos_offset: int = 0,
+    position_ids: torch.Tensor | None = None,
 ) -> torch.Tensor:
     """Apply rotary positional embeddings to query or key tensor.
 
     Args:
         x: Tensor of shape [batch, n_heads, seq_len, head_dim]
-        cos: Tensor of shape [seq_len, head_dim // 2]
-        sin: Tensor of shape [seq_len, head_dim // 2]
+        cos: Tensor of shape [max_seq_len, head_dim // 2]
+        sin: Tensor of shape [max_seq_len, head_dim // 2]
+        pos_offset: Starting sequence position for KV-cached decoding
+        position_ids: Optional LongTensor [batch, seq_len] for batched padded decoding
     """
-    seq_len = x.size(2)
-    cos = cos[:seq_len].unsqueeze(0).unsqueeze(0)  # [1, 1, seq_len, half_dim]
-    sin = sin[:seq_len].unsqueeze(0).unsqueeze(0)
+    if position_ids is not None:
+        cos_t = cos[position_ids].unsqueeze(1)  # [batch, 1, seq_len, half_dim]
+        sin_t = sin[position_ids].unsqueeze(1)
+    else:
+        seq_len = x.size(2)
+        cos_t = cos[pos_offset : pos_offset + seq_len].unsqueeze(0).unsqueeze(0)
+        sin_t = sin[pos_offset : pos_offset + seq_len].unsqueeze(0).unsqueeze(0)
 
     x_fp32 = x.float()
     half = x_fp32.size(-1) // 2
     x1 = x_fp32[..., :half]
     x2 = x_fp32[..., half:]
-    rotated = torch.cat([x1 * cos - x2 * sin, x2 * cos + x1 * sin], dim=-1)
+    rotated = torch.cat([x1 * cos_t - x2 * sin_t, x2 * cos_t + x1 * sin_t], dim=-1)
     return rotated.to(x.dtype)
 
 
 class CausalSelfAttention(nn.Module):
-    """Causal multi-head self-attention with RoPE and optional GQA."""
+    """Causal multi-head self-attention with RoPE, optional GQA, and optional KV cache."""
 
     def __init__(self, config: IONConfig) -> None:
         super().__init__()
@@ -98,34 +106,56 @@ class CausalSelfAttention(nn.Module):
         cos: torch.Tensor,
         sin: torch.Tensor,
         attention_mask: torch.Tensor | None = None,
-    ) -> torch.Tensor:
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+        position_ids: torch.Tensor | None = None,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
         batch_size, seq_len, _ = x.shape
+        pos_offset = past_kv[0].size(2) if past_kv is not None else 0
 
         q = self.q_proj(x).view(batch_size, seq_len, self.n_heads, self.head_dim).transpose(1, 2)
         k = self.k_proj(x).view(batch_size, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
         v = self.v_proj(x).view(batch_size, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
 
-        q = apply_rope(q, cos, sin)
-        k = apply_rope(k, cos, sin)
+        q = apply_rope(q, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
+        k = apply_rope(k, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
 
-        if self.n_rep > 1:
-            k = k.repeat_interleave(self.n_rep, dim=1)
-            v = v.repeat_interleave(self.n_rep, dim=1)
+        if past_kv is not None:
+            k = torch.cat([past_kv[0], k], dim=2)
+            v = torch.cat([past_kv[1], v], dim=2)
+        present_kv = (k, v) if use_cache else None
+
+        k_attn = k.repeat_interleave(self.n_rep, dim=1) if self.n_rep > 1 else k
+        v_attn = v.repeat_interleave(self.n_rep, dim=1) if self.n_rep > 1 else v
 
         drop_p = self.dropout if self.training else 0.0
 
         if attention_mask is None:
-            out = F.scaled_dot_product_attention(q, k, v, attn_mask=None, dropout_p=drop_p, is_causal=True)
+            if past_kv is None:
+                out = F.scaled_dot_product_attention(q, k_attn, v_attn, attn_mask=None, dropout_p=drop_p, is_causal=True)
+            elif seq_len == 1:
+                out = F.scaled_dot_product_attention(q, k_attn, v_attn, attn_mask=None, dropout_p=drop_p, is_causal=False)
+            else:
+                total_len = k_attn.size(2)
+                q_pos = torch.arange(pos_offset, pos_offset + seq_len, device=x.device).unsqueeze(1)
+                k_pos = torch.arange(total_len, device=x.device).unsqueeze(0)
+                causal = (k_pos <= q_pos).unsqueeze(0).unsqueeze(0)
+                out = F.scaled_dot_product_attention(q, k_attn, v_attn, attn_mask=causal, dropout_p=drop_p, is_causal=False)
         else:
-            # Build explicit causal + padding boolean mask: True = allowed to attend
-            causal = torch.tril(torch.ones(seq_len, seq_len, dtype=torch.bool, device=x.device))
-            # attention_mask: [batch, seq_len] with 1/True for valid tokens, 0/False for padding
-            pad_mask = attention_mask.bool().unsqueeze(1).unsqueeze(2)  # [batch, 1, 1, seq_len]
-            combined = causal.unsqueeze(0).unsqueeze(0) & pad_mask
-            out = F.scaled_dot_product_attention(q, k, v, attn_mask=combined, dropout_p=drop_p, is_causal=False)
+            pad_mask = attention_mask.bool().unsqueeze(1).unsqueeze(2)  # [batch, 1, 1, total_len]
+            if past_kv is not None and seq_len == 1:
+                out = F.scaled_dot_product_attention(q, k_attn, v_attn, attn_mask=pad_mask, dropout_p=drop_p, is_causal=False)
+            else:
+                causal = torch.tril(torch.ones(seq_len, k_attn.size(2), dtype=torch.bool, device=x.device))
+                combined = causal.unsqueeze(0).unsqueeze(0) & pad_mask
+                out = F.scaled_dot_product_attention(q, k_attn, v_attn, attn_mask=combined, dropout_p=drop_p, is_causal=False)
 
         out = out.transpose(1, 2).contiguous().view(batch_size, seq_len, self.n_heads * self.head_dim)
-        return self.o_proj(out)
+        proj = self.o_proj(out)
+        if use_cache:
+            assert present_kv is not None
+            return proj, present_kv
+        return proj
 
 
 class SwiGLU(nn.Module):
@@ -158,8 +188,24 @@ class TransformerBlock(nn.Module):
         cos: torch.Tensor,
         sin: torch.Tensor,
         attention_mask: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        x = x + self.attn(self.attn_norm(x), cos, sin, attention_mask=attention_mask)
+        past_kv: tuple[torch.Tensor, torch.Tensor] | None = None,
+        use_cache: bool = False,
+        position_ids: torch.Tensor | None = None,
+    ) -> torch.Tensor | tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor]]:
+        if use_cache:
+            attn_out, present_kv = self.attn(
+                self.attn_norm(x),
+                cos,
+                sin,
+                attention_mask=attention_mask,
+                past_kv=past_kv,
+                use_cache=True,
+                position_ids=position_ids,
+            )
+            x = x + attn_out
+            x = x + self.ffn(self.ffn_norm(x))
+            return x, present_kv
+        x = x + self.attn(self.attn_norm(x), cos, sin, attention_mask=attention_mask, position_ids=position_ids)
         x = x + self.ffn(self.ffn_norm(x))
         return x
 
@@ -247,6 +293,43 @@ class IONModel(nn.Module):
             )
 
         return logits, loss
+
+    def forward_with_cache(
+        self,
+        input_ids: torch.Tensor,
+        past_key_values: list[tuple[torch.Tensor, torch.Tensor]] | None = None,
+        attention_mask: torch.Tensor | None = None,
+        position_ids: torch.Tensor | None = None,
+    ) -> tuple[torch.Tensor, list[tuple[torch.Tensor, torch.Tensor]]]:
+        """Incremental decoding forward pass returning logits and updated per-layer KV caches."""
+        _, seq_len = input_ids.shape
+        pos_offset = past_key_values[0][0].size(2) if past_key_values is not None else 0
+        if pos_offset + seq_len > self.config.context_length:
+            raise ValueError(
+                f"Total cached sequence length {pos_offset + seq_len} exceeds context_length {self.config.context_length}"
+            )
+
+        x = self.drop(self.tok_embeddings(input_ids))
+        cos = self.rope_cos
+        sin = self.rope_sin
+        new_caches: list[tuple[torch.Tensor, torch.Tensor]] = []
+
+        for idx, layer in enumerate(self.layers):
+            layer_past = past_key_values[idx] if past_key_values is not None else None
+            x, present_kv = layer(
+                x,
+                cos,
+                sin,
+                attention_mask=attention_mask,
+                past_kv=layer_past,
+                use_cache=True,
+                position_ids=position_ids,
+            )
+            new_caches.append(present_kv)
+
+        x = self.final_norm(x)
+        logits = self.lm_head(x)
+        return logits, new_caches
 
     def count_parameters(self) -> dict[str, Any]:
         """Return unique and detailed parameter counts for the model."""

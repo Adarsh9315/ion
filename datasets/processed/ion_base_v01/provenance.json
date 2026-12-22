@@ -1,0 +1,249 @@
+{
+  "total_unique_documents": 1182,
+  "duplicates_or_empty_removed": 0,
+  "train_documents": 1064,
+  "val_documents": 118,
+  "train_tokens": 415359,
+  "val_tokens": 51956,
+  "dtype": "uint16",
+  "vocab_size": 16000,
+  "seed": 42,
+  "domains": {
+    "science": 152,
+    "math": 126,
+    "reasoning": 65,
+    "general": 239,
+    "programming": 433,
+    "multilingual": 167
+  },
+  "sources": {
+    "wikipedia:en:Physics": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 32
+    },
+    "wikipedia:en:Thermodynamics": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 31
+    },
+    "wikipedia:en:Quantum mechanics": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 28
+    },
+    "wikipedia:en:Chemistry": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 40
+    },
+    "wikipedia:en:Molecular biology": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 21
+    },
+    "wikipedia:en:Mathematics": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 42
+    },
+    "wikipedia:en:Calculus": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 31
+    },
+    "wikipedia:en:Linear algebra": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 36
+    },
+    "wikipedia:en:Probability theory": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 17
+    },
+    "wikipedia:en:Logic": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 36
+    },
+    "wikipedia:en:Algorithm": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 29
+    },
+    "wikipedia:en:History of science": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 88
+    },
+    "wikipedia:en:Earth": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 39
+    },
+    "wikipedia:en:Human brain": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 45
+    },
+    "wikipedia:en:Economics": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 46
+    },
+    "wikipedia:en:Philosophy": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 21
+    },
+    "wikipedia:en:Computer science": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 28
+    },
+    "wikipedia:en:Compiler": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 21
+    },
+    "wikipedia:en:Operating system": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 38
+    },
+    "wikipedia:en:Transformer (deep learning architecture)": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 55
+    },
+    "wikipedia:fr:Physique": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 33
+    },
+    "wikipedia:fr:Informatique": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 68
+    },
+    "wikipedia:de:Mathematik": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 22
+    },
+    "wikipedia:ja:\u4eba\u5de5\u77e5\u80fd": {
+      "license": "CC-BY-SA-4.0",
+      "documents": 44
+    },
+    "python-stdlib:json/__init__.py": {
+      "license": "PSF-2.0",
+      "documents": 6
+    },
+    "python-stdlib:pathlib/__init__.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:collections/__init__.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:functools.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:dataclasses.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:argparse.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:csv.py": {
+      "license": "PSF-2.0",
+      "documents": 8
+    },
+    "python-stdlib:hashlib.py": {
+      "license": "PSF-2.0",
+      "documents": 4
+    },
+    "python-stdlib:heapq.py": {
+      "license": "PSF-2.0",
+      "documents": 9
+    },
+    "python-stdlib:bisect.py": {
+      "license": "PSF-2.0",
+      "documents": 2
+    },
+    "python-stdlib:statistics.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:random.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:re/__init__.py": {
+      "license": "PSF-2.0",
+      "documents": 7
+    },
+    "python-stdlib:typing.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:unittest/case.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:asyncio/tasks.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:concurrent/futures/thread.py": {
+      "license": "PSF-2.0",
+      "documents": 5
+    },
+    "python-stdlib:urllib/parse.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:http/client.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:logging/__init__.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:subprocess.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:tempfile.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:shutil.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:datetime.py": {
+      "license": "PSF-2.0",
+      "documents": 1
+    },
+    "python-stdlib:decimal.py": {
+      "license": "PSF-2.0",
+      "documents": 2
+    },
+    "python-stdlib:fractions.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:difflib.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:textwrap.py": {
+      "license": "PSF-2.0",
+      "documents": 7
+    },
+    "python-stdlib:contextlib.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:enum.py": {
+      "license": "PSF-2.0",
+      "documents": 6
+    },
+    "python-stdlib:inspect.py": {
+      "license": "PSF-2.0",
+      "documents": 10
+    },
+    "python-stdlib:ast.py": {
+      "license": "PSF-2.0",
+      "documents": 11
+    },
+    "python-stdlib:tokenize.py": {
+      "license": "PSF-2.0",
+      "documents": 9
+    }
+  }
+}

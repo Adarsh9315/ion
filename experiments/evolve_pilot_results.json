@@ -1,0 +1,1087 @@
+{
+  "mode": "pilot",
+  "seeds": [
+    42
+  ],
+  "warmup_steps": 60,
+  "exp_steps": 60,
+  "split_verification": {
+    "train_count": 120,
+    "eval_count": 14,
+    "task_id_overlap": 0,
+    "entry_point_overlap": 0,
+    "provenance_hash_overlap": 0,
+    "verified_disjoint": true
+  },
+  "rollout_summary": {
+    "total_rollouts": 240,
+    "passed_rollouts": 0,
+    "unique_passed_tasks": 0,
+    "failed_rollouts": 240,
+    "failure_categories": {
+      "partial_logic_failure": 29,
+      "complete_logic_failure": 30,
+      "syntax_error": 15,
+      "boundary_edge_case_failure": 17,
+      "name_or_import_error": 131,
+      "indentation_error": 6,
+      "type_or_signature_error": 1,
+      "missing_exception_handling": 11
+    },
+    "examples_A_B": 60,
+    "examples_C_success_only": 0,
+    "examples_D_ion_evolve": 150
+  },
+  "ion_v01_baseline_eval": {
+    "num_tasks": 14,
+    "greedy_pass_at_1": 0.0,
+    "greedy_passed_count": 0,
+    "sampled_pass_at_1": 0.0,
+    "pass_at_3": 0.0,
+    "failure_recovery_eligible": 14,
+    "failure_recovery_success": 0,
+    "failure_recovery_rate": 0.0,
+    "mean_inference_latency_ms": 804.82,
+    "inference_tokens_per_sec": 89.5,
+    "by_category_greedy": {
+      "algorithms": 0.0,
+      "data_structures": 0.0,
+      "functions": 0.0
+    },
+    "by_difficulty_greedy": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0
+    },
+    "failure_category_counts": {
+      "syntax_error": 13,
+      "indentation_error": 1
+    },
+    "task_results": [
+      {
+        "task_id": "ion_task_017_sum_odd_squares",
+        "category": "functions",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_018_count_uppercase",
+        "category": "functions",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_019_camel_to_kebab",
+        "category": "functions",
+        "difficulty": 2,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_020_running_averages",
+        "category": "functions",
+        "difficulty": 2,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_021_interleave_lists",
+        "category": "functions",
+        "difficulty": 3,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_022_word_lengths_map",
+        "category": "functions",
+        "difficulty": 3,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_039_sieve_primes_up_to",
+        "category": "algorithms",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_040_are_anagrams",
+        "category": "algorithms",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_041_majority_element",
+        "category": "algorithms",
+        "difficulty": 2,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_042_rotate_right",
+        "category": "algorithms",
+        "difficulty": 2,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_043_min_window_sum_ge",
+        "category": "algorithms",
+        "difficulty": 3,
+        "greedy_passed": false,
+        "greedy_failure_category": "indentation_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_044_edit_distance_str",
+        "category": "algorithms",
+        "difficulty": 3,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_061_invert_dict_grouped",
+        "category": "data_structures",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      },
+      {
+        "task_id": "ion_task_062_row_column_sums",
+        "category": "data_structures",
+        "difficulty": 1,
+        "greedy_passed": false,
+        "greedy_failure_category": "syntax_error",
+        "sample_passes": 0,
+        "sample_total": 3,
+        "recovered_on_feedback": false
+      }
+    ]
+  },
+  "shared_warmup": {
+    "train": {
+      "steps": 60,
+      "num_examples": 60,
+      "final_train_loss": 0.03837,
+      "total_tokens": 132595,
+      "total_supervised_tokens": 35585,
+      "elapsed_sec": 5.65,
+      "peak_vram_mb": 1179.0,
+      "gpu_temp_c": 68
+    },
+    "eval": {
+      "num_tasks": 14,
+      "greedy_pass_at_1": 0.0,
+      "greedy_passed_count": 0,
+      "sampled_pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "failure_recovery_eligible": 14,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 418.3,
+      "inference_tokens_per_sec": 88.8,
+      "by_category_greedy": {
+        "algorithms": 0.0,
+        "data_structures": 0.0,
+        "functions": 0.0
+      },
+      "by_difficulty_greedy": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "partial_logic_failure": 5,
+        "name_or_import_error": 6,
+        "syntax_error": 2,
+        "complete_logic_failure": 1
+      },
+      "task_results": [
+        {
+          "task_id": "ion_task_017_sum_odd_squares",
+          "category": "functions",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "partial_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_018_count_uppercase",
+          "category": "functions",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "partial_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_019_camel_to_kebab",
+          "category": "functions",
+          "difficulty": 2,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_020_running_averages",
+          "category": "functions",
+          "difficulty": 2,
+          "greedy_passed": false,
+          "greedy_failure_category": "partial_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_021_interleave_lists",
+          "category": "functions",
+          "difficulty": 3,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_022_word_lengths_map",
+          "category": "functions",
+          "difficulty": 3,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_039_sieve_primes_up_to",
+          "category": "algorithms",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "syntax_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_040_are_anagrams",
+          "category": "algorithms",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_041_majority_element",
+          "category": "algorithms",
+          "difficulty": 2,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_042_rotate_right",
+          "category": "algorithms",
+          "difficulty": 2,
+          "greedy_passed": false,
+          "greedy_failure_category": "partial_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_043_min_window_sum_ge",
+          "category": "algorithms",
+          "difficulty": 3,
+          "greedy_passed": false,
+          "greedy_failure_category": "syntax_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_044_edit_distance_str",
+          "category": "algorithms",
+          "difficulty": 3,
+          "greedy_passed": false,
+          "greedy_failure_category": "name_or_import_error",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_061_invert_dict_grouped",
+          "category": "data_structures",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "partial_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        },
+        {
+          "task_id": "ion_task_062_row_column_sums",
+          "category": "data_structures",
+          "difficulty": 1,
+          "greedy_passed": false,
+          "greedy_failure_category": "complete_logic_failure",
+          "sample_passes": 0,
+          "sample_total": 3,
+          "recovered_on_feedback": false
+        }
+      ]
+    }
+  },
+  "conditions": {
+    "A_standard_sft": {
+      "num_unique_examples": 60,
+      "curriculum": false,
+      "seeds": [
+        {
+          "seed": 42,
+          "train": {
+            "steps": 60,
+            "num_examples": 60,
+            "final_train_loss": 0.0331,
+            "total_tokens": 165590,
+            "total_supervised_tokens": 67112,
+            "elapsed_sec": 5.28,
+            "peak_vram_mb": 1597.5,
+            "gpu_temp_c": 68
+          },
+          "eval": {
+            "num_tasks": 14,
+            "greedy_pass_at_1": 0.0,
+            "greedy_passed_count": 0,
+            "sampled_pass_at_1": 0.0,
+            "pass_at_3": 0.0,
+            "failure_recovery_eligible": 14,
+            "failure_recovery_success": 0,
+            "failure_recovery_rate": 0.0,
+            "mean_inference_latency_ms": 535.46,
+            "inference_tokens_per_sec": 89.6,
+            "by_category_greedy": {
+              "algorithms": 0.0,
+              "data_structures": 0.0,
+              "functions": 0.0
+            },
+            "by_difficulty_greedy": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            },
+            "failure_category_counts": {
+              "partial_logic_failure": 2,
+              "syntax_error": 3,
+              "name_or_import_error": 7,
+              "complete_logic_failure": 1,
+              "boundary_edge_case_failure": 1
+            },
+            "task_results": [
+              {
+                "task_id": "ion_task_017_sum_odd_squares",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_018_count_uppercase",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_019_camel_to_kebab",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_020_running_averages",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_021_interleave_lists",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_022_word_lengths_map",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_039_sieve_primes_up_to",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_040_are_anagrams",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_041_majority_element",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "boundary_edge_case_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_042_rotate_right",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_043_min_window_sum_ge",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_044_edit_distance_str",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_061_invert_dict_grouped",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_062_row_column_sums",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              }
+            ]
+          }
+        }
+      ],
+      "aggregate": {
+        "greedy_pass_at_1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "sampled_pass_at_1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "pass_at_3": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "failure_recovery_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_tokens": {
+          "mean": 165590.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_elapsed_sec": {
+          "mean": 5.28,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "peak_vram_mb": {
+          "mean": 1597.5,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "inference_latency_ms": {
+          "mean": 535.46,
+          "std": 0.0,
+          "ci95": 0.0
+        }
+      }
+    },
+    "B_curriculum": {
+      "num_unique_examples": 60,
+      "curriculum": true,
+      "seeds": [
+        {
+          "seed": 42,
+          "train": {
+            "steps": 60,
+            "num_examples": 60,
+            "final_train_loss": 0.22553,
+            "total_tokens": 148790,
+            "total_supervised_tokens": 53542,
+            "elapsed_sec": 5.28,
+            "peak_vram_mb": 1589.5,
+            "gpu_temp_c": 69
+          },
+          "eval": {
+            "num_tasks": 14,
+            "greedy_pass_at_1": 0.0714,
+            "greedy_passed_count": 1,
+            "sampled_pass_at_1": 0.0714,
+            "pass_at_3": 0.0714,
+            "failure_recovery_eligible": 13,
+            "failure_recovery_success": 0,
+            "failure_recovery_rate": 0.0,
+            "mean_inference_latency_ms": 473.36,
+            "inference_tokens_per_sec": 94.8,
+            "by_category_greedy": {
+              "algorithms": 0.0,
+              "data_structures": 0.0,
+              "functions": 0.1667
+            },
+            "by_difficulty_greedy": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.25
+            },
+            "failure_category_counts": {
+              "partial_logic_failure": 1,
+              "complete_logic_failure": 3,
+              "syntax_error": 6,
+              "name_or_import_error": 2,
+              "boundary_edge_case_failure": 1
+            },
+            "task_results": [
+              {
+                "task_id": "ion_task_017_sum_odd_squares",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_018_count_uppercase",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_019_camel_to_kebab",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_020_running_averages",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_021_interleave_lists",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": true,
+                "greedy_failure_category": "none",
+                "sample_passes": 3,
+                "sample_total": 3,
+                "recovered_on_feedback": null
+              },
+              {
+                "task_id": "ion_task_022_word_lengths_map",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_039_sieve_primes_up_to",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_040_are_anagrams",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_041_majority_element",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "boundary_edge_case_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_042_rotate_right",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_043_min_window_sum_ge",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_044_edit_distance_str",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_061_invert_dict_grouped",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_062_row_column_sums",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              }
+            ]
+          }
+        }
+      ],
+      "aggregate": {
+        "greedy_pass_at_1": {
+          "mean": 0.0714,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "sampled_pass_at_1": {
+          "mean": 0.0714,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "pass_at_3": {
+          "mean": 0.0714,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "failure_recovery_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_tokens": {
+          "mean": 148790.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_elapsed_sec": {
+          "mean": 5.28,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "peak_vram_mb": {
+          "mean": 1589.5,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "inference_latency_ms": {
+          "mean": 473.36,
+          "std": 0.0,
+          "ci95": 0.0
+        }
+      }
+    },
+    "C_success_only": {
+      "skipped": true,
+      "reason": "0 examples"
+    },
+    "D_ion_evolve": {
+      "num_unique_examples": 150,
+      "curriculum": false,
+      "seeds": [
+        {
+          "seed": 42,
+          "train": {
+            "steps": 60,
+            "num_examples": 150,
+            "final_train_loss": 0.07511,
+            "total_tokens": 313163,
+            "total_supervised_tokens": 67751,
+            "elapsed_sec": 7.45,
+            "peak_vram_mb": 2250.0,
+            "gpu_temp_c": 70
+          },
+          "eval": {
+            "num_tasks": 14,
+            "greedy_pass_at_1": 0.0,
+            "greedy_passed_count": 0,
+            "sampled_pass_at_1": 0.0,
+            "pass_at_3": 0.0,
+            "failure_recovery_eligible": 14,
+            "failure_recovery_success": 0,
+            "failure_recovery_rate": 0.0,
+            "mean_inference_latency_ms": 530.26,
+            "inference_tokens_per_sec": 91.8,
+            "by_category_greedy": {
+              "algorithms": 0.0,
+              "data_structures": 0.0,
+              "functions": 0.0
+            },
+            "by_difficulty_greedy": {
+              "1": 0.0,
+              "2": 0.0,
+              "3": 0.0
+            },
+            "failure_category_counts": {
+              "partial_logic_failure": 3,
+              "complete_logic_failure": 2,
+              "name_or_import_error": 3,
+              "syntax_error": 5,
+              "type_or_signature_error": 1
+            },
+            "task_results": [
+              {
+                "task_id": "ion_task_017_sum_odd_squares",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_018_count_uppercase",
+                "category": "functions",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_019_camel_to_kebab",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_020_running_averages",
+                "category": "functions",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_021_interleave_lists",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_022_word_lengths_map",
+                "category": "functions",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_039_sieve_primes_up_to",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_040_are_anagrams",
+                "category": "algorithms",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_041_majority_element",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "complete_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_042_rotate_right",
+                "category": "algorithms",
+                "difficulty": 2,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_043_min_window_sum_ge",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "partial_logic_failure",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_044_edit_distance_str",
+                "category": "algorithms",
+                "difficulty": 3,
+                "greedy_passed": false,
+                "greedy_failure_category": "type_or_signature_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_061_invert_dict_grouped",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "name_or_import_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              },
+              {
+                "task_id": "ion_task_062_row_column_sums",
+                "category": "data_structures",
+                "difficulty": 1,
+                "greedy_passed": false,
+                "greedy_failure_category": "syntax_error",
+                "sample_passes": 0,
+                "sample_total": 3,
+                "recovered_on_feedback": false
+              }
+            ]
+          }
+        }
+      ],
+      "aggregate": {
+        "greedy_pass_at_1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "sampled_pass_at_1": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "pass_at_3": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "failure_recovery_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_tokens": {
+          "mean": 313163.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "train_elapsed_sec": {
+          "mean": 7.45,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "peak_vram_mb": {
+          "mean": 2250.0,
+          "std": 0.0,
+          "ci95": 0.0
+        },
+        "inference_latency_ms": {
+          "mean": 530.26,
+          "std": 0.0,
+          "ci95": 0.0
+        }
+      }
+    }
+  }
+}

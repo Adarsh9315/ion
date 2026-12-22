@@ -283,12 +283,29 @@ def test_text_generation(tmp_path: Path) -> None:
 
     gen = IONGenerator.from_checkpoint(ckpt_path, tok_path, device=device)
 
-    # Greedy deterministic check
+    # Greedy deterministic check & KV-cache vs full forward equivalence
     greedy_cfg = GenerationConfig(max_new_tokens=10, do_sample=False, stop_on_eos=False)
     out1 = gen.generate_ids([tok.bos_id, 10, 11], greedy_cfg)
     out2 = gen.generate_ids([tok.bos_id, 10, 11], greedy_cfg)
     assert out1 == out2
     assert len(out1) == 13
+
+    # Verify KV-cache logits match full-sequence forward logits on CPU float32
+    cpu_model = IONModel(cfg).cpu().eval()
+    prompt_t = torch.tensor([[tok.bos_id, 10, 11]], dtype=torch.long)
+    next_t = torch.tensor([[12]], dtype=torch.long)
+    with torch.no_grad():
+        full_logits, _ = cpu_model(torch.cat([prompt_t, next_t], dim=1))
+        _, kv = cpu_model.forward_with_cache(prompt_t, past_key_values=None)
+        step_logits, _ = cpu_model.forward_with_cache(next_t, past_key_values=kv)
+    assert torch.allclose(full_logits[:, -1:, :], step_logits, atol=1e-5)
+
+    # Verify batched left-padded greedy decoding matches single-prompt greedy decoding
+    p1 = [tok.bos_id, 10, 11]
+    p2 = [tok.bos_id, 10, 11, 12, 13]
+    batched_out = gen.generate_batch_ids([p1, p2], greedy_cfg)
+    assert batched_out[0] == gen.generate_ids(p1, greedy_cfg)
+    assert batched_out[1] == gen.generate_ids(p2, greedy_cfg)
 
     # Top-k / Top-p / Temperature sampling check
     sample_cfg = GenerationConfig(max_new_tokens=12, temperature=0.8, top_k=20, top_p=0.9, do_sample=True)

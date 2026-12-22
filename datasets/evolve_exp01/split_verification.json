@@ -1,0 +1,8 @@
+{
+  "train_count": 204,
+  "eval_count": 42,
+  "task_id_overlap": 0,
+  "entry_point_overlap": 0,
+  "provenance_hash_overlap": 0,
+  "verified_disjoint": true
+}

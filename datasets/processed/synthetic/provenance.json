@@ -1,0 +1,24 @@
+{
+  "total_unique_documents": 1200,
+  "duplicates_or_empty_removed": 0,
+  "train_documents": 1080,
+  "val_documents": 120,
+  "train_tokens": 50189,
+  "val_tokens": 5491,
+  "dtype": "uint16",
+  "vocab_size": 808,
+  "seed": 42,
+  "domains": {
+    "science": 240,
+    "math": 240,
+    "code": 240,
+    "general": 240,
+    "multilingual": 240
+  },
+  "sources": {
+    "ion-synthetic-generator": {
+      "license": "CC0-1.0 (synthetic)",
+      "documents": 1200
+    }
+  }
+}

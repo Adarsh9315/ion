@@ -1,0 +1,290 @@
+{
+  "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v02\\seed42\\best.pt",
+  "ckpt_step": 3000,
+  "split_losses": {
+    "train": {
+      "loss": 4.0557,
+      "ppl": 57.72
+    },
+    "val": {
+      "loss": 4.0329,
+      "ppl": 56.42
+    },
+    "test": {
+      "loss": 4.1711,
+      "ppl": 64.79
+    },
+    "generalization_gap_test_minus_train": 0.1154
+  },
+  "domain_and_language_test": {
+    "by_domain": {
+      "general": {
+        "chunks": 80,
+        "tokens": 34960,
+        "loss": 4.1815,
+        "ppl": 65.46
+      },
+      "math": {
+        "chunks": 80,
+        "tokens": 33828,
+        "loss": 3.4107,
+        "ppl": 30.29
+      },
+      "multilingual": {
+        "chunks": 80,
+        "tokens": 37599,
+        "loss": 3.7241,
+        "ppl": 41.44
+      },
+      "programming": {
+        "chunks": 80,
+        "tokens": 20185,
+        "loss": 2.0023,
+        "ppl": 7.41
+      },
+      "reasoning": {
+        "chunks": 80,
+        "tokens": 27119,
+        "loss": 3.6031,
+        "ppl": 36.71
+      },
+      "science": {
+        "chunks": 80,
+        "tokens": 32019,
+        "loss": 3.8143,
+        "ppl": 45.34
+      }
+    },
+    "by_language": {
+      "code": {
+        "chunks": 80,
+        "tokens": 25936,
+        "loss": 2.441,
+        "ppl": 11.48
+      },
+      "de": {
+        "chunks": 80,
+        "tokens": 36386,
+        "loss": 4.0207,
+        "ppl": 55.74
+      },
+      "en": {
+        "chunks": 80,
+        "tokens": 34960,
+        "loss": 4.1815,
+        "ppl": 65.46
+      },
+      "es": {
+        "chunks": 80,
+        "tokens": 38869,
+        "loss": 3.6251,
+        "ppl": 37.53
+      },
+      "fr": {
+        "chunks": 80,
+        "tokens": 37599,
+        "loss": 3.7241,
+        "ppl": 41.44
+      },
+      "ja": {
+        "chunks": 52,
+        "tokens": 25998,
+        "loss": 3.7064,
+        "ppl": 40.71
+      }
+    }
+  },
+  "generation_and_repetition": {
+    "v01_baseline": {
+      "mean_greedy_rep_4gram": 0.4341,
+      "mean_greedy_distinct_2": 0.4526,
+      "samples": [
+        {
+          "label": "text_science",
+          "prompt": "Thermodynamics is the branch of physics that studies",
+          "greedy": " the study of the study of the study of the study of mathematics, and the study of mathematics, and chemistry, and physics.",
+          "sampled": " methods to be used in their structure and interactions with the study of the application of the study of mathematics and computer science.",
+          "greedy_rep_4gram": 0.375,
+          "greedy_distinct_2": 0.4615
+        },
+        {
+          "label": "text_math",
+          "prompt": "In linear algebra, the eigenvalues of a matrix satisfy",
+          "greedy": ".\nThe study of linear algebra is called linear algebra.\nThe study of linear algebra is called linear algebra. For example, linear algebra in linear algebra, linear algebra is called linear algebra.\nThe study of linear algebra is called linear algebra for for linear algebra.\nThe study of linear algebra is called linear algebra",
+          "sampled": ".\nThe field of linear equations in the probability space is the vector space of V, but for vector spaces (a1), the matrix of the number of the vector space is called the map.\nIn the linear algebra of linear map is called the vector space (e−1, in V)",
+          "greedy_rep_4gram": 0.541,
+          "greedy_distinct_2": 0.3175
+        },
+        {
+          "label": "text_general",
+          "prompt": "During the Industrial Revolution, technological advances",
+          "greedy": " were made to the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the \"the first of the",
+          "sampled": " in the Eth century in the Latin Kuo, his works of the first period, with the development of Greek and his work, which was not the first to be the work of the \"the Moiveive\". In 1924, the 17th century was the work of the Greek",
+          "greedy_rep_4gram": 0.8525,
+          "greedy_distinct_2": 0.1429
+        },
+        {
+          "label": "text_french",
+          "prompt": "La physique moderne repose sur",
+          "greedy": " la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, et la physique, et la physique, et la physique, Paris, coll. « science », « science », « science », « science »,",
+          "sampled": " la physique du traitement en logiciels est un nombre de la mécanique quantique est une tétaire de la science des théories ;\nLes sciences de l'ensemble des informations et de la physique (ou de la mécanique quantique) et de l'ététées en « science des entreprises d'aves de",
+          "greedy_rep_4gram": 0.6721,
+          "greedy_distinct_2": 0.254
+        },
+        {
+          "label": "code_python",
+          "prompt": "def binary_search(items: list[int], target: int) -> int:\n    \"\"\"Return index of target in sorted items, or -1.\"\"\"\n",
+          "greedy": "    return _cache(object).\n\ndef is_cache(object):\n    \"\"\"Return true if the object is a function.\n\n    This is a function that will be used.\n\n    If the '_cache' is not None, the file is returned, the\n    the default",
+          "sampled": "    return _get_result(self, value)\n\ndef is_format(self, *, *, **kwargs):\n    \"\"\"Special (not a list of lines in a data).\n\n    This is a string.\n    \"\"\"\n    return _is_",
+          "greedy_rep_4gram": 0.0328,
+          "greedy_distinct_2": 0.8095
+        },
+        {
+          "label": "code_dict",
+          "prompt": "def count_frequencies(words: list[str]) -> dict[str, int]:\n    \"\"\"Count occurrences of each word.\"\"\"\n",
+          "greedy": "    if not isinstance(other, (not a, '__init__'):\n        return False\n    return _from_from_repr(self, other)\n\ndef _get_from_from_repr(self, other):\n    'Return a > b",
+          "sampled": "    return [0,]\n\ndef add_name(self, *, **kwargs):\n    \"\"\"\n    The number of path, that is a new object.\n\n    If the *'f' is 0, *args, **kwargs) will\n    to",
+          "greedy_rep_4gram": 0.1311,
+          "greedy_distinct_2": 0.7302
+        }
+      ]
+    },
+    "v02": {
+      "mean_greedy_rep_4gram": 0.623,
+      "mean_greedy_distinct_2": 0.2989,
+      "samples": [
+        {
+          "label": "text_science",
+          "prompt": "Thermodynamics is the branch of physics that studies",
+          "greedy": " the evolution of the universe. The theory of physics is the first to study the evolution of the universe, and the first to study the evolution of the universe. The theory of physics is the first to study the evolution of the universe, and the first to study the evolution of the universe. The theory of physics is the",
+          "sampled": " the evolution of light in a form of motion and the structure of light, and how they are applied to a light, the universe, and the universe. The theory of light is that the universe is more visible on the universe, and the universe is a light, and the universe is a very small, very light,",
+          "greedy_rep_4gram": 0.6721,
+          "greedy_distinct_2": 0.2857
+        },
+        {
+          "label": "text_math",
+          "prompt": "In linear algebra, the eigenvalues of a matrix satisfy",
+          "greedy": " the eigenvalues of a matrix. The eigenvalues of a matrix is a function of a matrix.\n\nIn the case of a matrix, the eigenvalues of a matrix is a function of a matrix. The eigenvalues of a matrix is a function of a matrix.\n\nIn the case of a matrix, the eigen",
+          "sampled": " a function $$f_1$$. Since the sum of the elements of a matrix, the constant of a matrix is $$f_2$$, and the constant of a matrix is $$f_1$$.\n\nIn this case, the sum of the elements of a matrix is $$f_",
+          "greedy_rep_4gram": 0.5902,
+          "greedy_distinct_2": 0.3016
+        },
+        {
+          "label": "text_general",
+          "prompt": "During the Industrial Revolution, technological advances",
+          "greedy": " have been working with the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of the development of",
+          "sampled": ", and technological advancements continue to shape the evolution of global landscapes and the evolution of global global politics. By the end of this chapter, we will delve into the intricate tapestry of historical developments and the implications of the human experience.\n\nTo begin, let's first understand the fundamental principles of the human experience:\n\n",
+          "greedy_rep_4gram": 0.8852,
+          "greedy_distinct_2": 0.1111
+        },
+        {
+          "label": "text_french",
+          "prompt": "La physique moderne repose sur",
+          "greedy": " la physique de la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique, la physique,",
+          "sampled": " les années 1950, dans la production du pays, à la fin du pays.\n\nLe développement de la physique et du département est la vaste des plus de  et  de l'empereur de la physique, les différents répenses, et les démocratiques",
+          "greedy_rep_4gram": 0.8689,
+          "greedy_distinct_2": 0.0952
+        },
+        {
+          "label": "code_python",
+          "prompt": "def binary_search(items: list[int], target: int) -> int:\n    \"\"\"Return index of target in sorted items, or -1.\"\"\"\n",
+          "greedy": "    if not isinstance(items, list):\n        items = []\n        for i in enumerate(items):\n            items = []\n            for i in enumerate(items):\n                items = []\n                for i in enumerate(items):",
+          "sampled": "    if len(items) == 1:\n        return [len(items[0], target)]",
+          "greedy_rep_4gram": 0.3115,
+          "greedy_distinct_2": 0.4762
+        },
+        {
+          "label": "code_dict",
+          "prompt": "def count_frequencies(words: list[str]) -> dict[str, int]:\n    \"\"\"Count occurrences of each word.\"\"\"\n",
+          "greedy": "    if not isinstance(words, list):\n        words = []\n        for i in range(len(words)):\n            words[i] = []\n        for i in range(len(words)):\n            words[i] = []",
+          "sampled": "    if not isinstance(words['name'], dict):\n        raise TypeError(\"cannot add a list\")\n\nif not _is_string(words):\n        raise ValueError(\"cannot add a list\")\n\nif not isinstance(words, list):\n",
+          "greedy_rep_4gram": 0.4098,
+          "greedy_distinct_2": 0.5238
+        }
+      ]
+    }
+  },
+  "evolve_readiness_gate": {
+    "target_greedy_pass_at_1": "0.15 - 0.25",
+    "zeroshot": {
+      "num_tasks": 144,
+      "greedy_pass_at_1": 0.0,
+      "greedy_passed_count": 0,
+      "sampled_pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "failure_recovery_eligible": 144,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 55.62,
+      "inference_tokens_per_sec": 1241.0,
+      "by_category_greedy": {
+        "algorithms": 0.0,
+        "boundary_conditions": 0.0,
+        "code_transformations": 0.0,
+        "data_structures": 0.0,
+        "debugging": 0.0,
+        "error_handling": 0.0,
+        "functions": 0.0
+      },
+      "by_difficulty_greedy": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "syntax_error": 61,
+        "complete_logic_failure": 9,
+        "partial_logic_failure": 6,
+        "indentation_error": 64,
+        "name_or_import_error": 2,
+        "type_or_signature_error": 2
+      }
+    },
+    "after_stage0_warmup": {
+      "warmup_train": {
+        "steps": 75,
+        "num_examples": 60,
+        "final_train_loss": 0.00274,
+        "total_tokens": 165377,
+        "total_supervised_tokens": 44622,
+        "elapsed_sec": 6.39,
+        "peak_vram_mb": 1645.5,
+        "gpu_temp_c": 72
+      },
+      "num_tasks": 144,
+      "greedy_pass_at_1": 0.2153,
+      "greedy_passed_count": 31,
+      "sampled_pass_at_1": 0.2083,
+      "pass_at_3": 0.2153,
+      "failure_recovery_eligible": 113,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 41.6,
+      "inference_tokens_per_sec": 803.1,
+      "by_category_greedy": {
+        "algorithms": 0.2,
+        "boundary_conditions": 0.3182,
+        "code_transformations": 0.1818,
+        "data_structures": 0.0,
+        "debugging": 0.125,
+        "error_handling": 0.4091,
+        "functions": 0.1875
+      },
+      "by_difficulty_greedy": {
+        "1": 0.2576,
+        "2": 0.28,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "partial_logic_failure": 33,
+        "type_or_signature_error": 14,
+        "boundary_edge_case_failure": 3,
+        "name_or_import_error": 20,
+        "syntax_error": 23,
+        "complete_logic_failure": 13,
+        "indentation_error": 2,
+        "missing_exception_handling": 5
+      }
+    }
+  }
+}

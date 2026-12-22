@@ -144,7 +144,10 @@ class MemmapTokenDataset:
     def __init__(self, data_dir: str | Path, seq_length: int, seed: int = 42) -> None:
         self.data_dir = Path(data_dir)
         self.seq_length = int(seq_length)
-        self.meta = json.loads((self.data_dir / "provenance.json").read_text(encoding="utf-8"))
+        prov_path = self.data_dir / "provenance.json"
+        if not prov_path.exists():
+            prov_path = self.data_dir / "provenance_v02.json"
+        self.meta = json.loads(prov_path.read_text(encoding="utf-8"))
         self.dtype = np.dtype(self.meta["dtype"])
 
         self.train_data = np.memmap(self.data_dir / "train.bin", dtype=self.dtype, mode="r")

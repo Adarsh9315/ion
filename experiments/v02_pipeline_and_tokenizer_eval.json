@@ -1,0 +1,423 @@
+{
+  "v02_pilot_provenance": {
+    "pipeline_version": "v0.2",
+    "seed": 42,
+    "raw_documents_input": 50,
+    "rejected_disallowed_license": 0,
+    "quality_filter_rejections": {
+      "repetitive_lines": 1,
+      "too_few_words": 13
+    },
+    "deduplication": {
+      "exact_duplicates_removed": 0,
+      "near_duplicates_removed": 1
+    },
+    "train_chunks_before_balance": 545,
+    "split_chunk_counts": {
+      "train": 544,
+      "val": 193,
+      "test": 127
+    },
+    "split_source_group_counts": {
+      "train": 31,
+      "val": 9,
+      "test": 8
+    },
+    "source_group_overlap_train_val": 0,
+    "source_group_overlap_train_test": 0,
+    "source_group_overlap_val_test": 0,
+    "token_counts": {
+      "train": 230787,
+      "val": 80299,
+      "test": 59522
+    },
+    "dtype": "uint16",
+    "vocab_size": 16000,
+    "domains_by_split": {
+      "train": {
+        "science": 109,
+        "general": 136,
+        "multilingual": 54,
+        "math": 82,
+        "programming": 109,
+        "reasoning": 54
+      },
+      "val": {
+        "science": 30,
+        "general": 40,
+        "reasoning": 31,
+        "math": 10,
+        "multilingual": 46,
+        "programming": 36
+      },
+      "test": {
+        "programming": 38,
+        "general": 36,
+        "math": 28,
+        "science": 16,
+        "multilingual": 9
+      }
+    },
+    "languages_by_split": {
+      "train": {
+        "en": 382,
+        "de": 18,
+        "code": 109,
+        "fr": 35
+      },
+      "val": {
+        "en": 111,
+        "fr": 46,
+        "code": 36
+      },
+      "test": {
+        "code": 38,
+        "en": 80,
+        "ja": 9
+      }
+    },
+    "licenses": {
+      "CC-BY-SA-4.0": 716,
+      "PSF-2.0": 148
+    }
+  },
+  "tokenizer_comparisons": [
+    {
+      "name": "v01_16k_existing",
+      "vocab_size": 16000,
+      "eval_tokens": 139181,
+      "eval_tokens_per_word": 1.756,
+      "eval_chars_per_token": 4.076,
+      "eval_bytes_per_token": 4.282,
+      "docs_per_512_ctx_est": 1.177,
+      "train_vocab_utilized": 10630,
+      "train_vocab_utilized_pct": 66.44,
+      "eval_vocab_utilized": 11019,
+      "encode_sec": 0.38,
+      "by_domain": {
+        "general": {
+          "docs": 76,
+          "tokens_per_word": 1.406,
+          "chars_per_token": 4.676,
+          "bytes_per_token": 4.681
+        },
+        "math": {
+          "docs": 38,
+          "tokens_per_word": 1.378,
+          "chars_per_token": 4.857,
+          "bytes_per_token": 4.882
+        },
+        "multilingual": {
+          "docs": 55,
+          "tokens_per_word": 2.583,
+          "chars_per_token": 3.139,
+          "bytes_per_token": 4.106
+        },
+        "programming": {
+          "docs": 74,
+          "tokens_per_word": 2.451,
+          "chars_per_token": 3.477,
+          "bytes_per_token": 3.478
+        },
+        "reasoning": {
+          "docs": 31,
+          "tokens_per_word": 1.276,
+          "chars_per_token": 4.976,
+          "bytes_per_token": 4.986
+        },
+        "science": {
+          "docs": 46,
+          "tokens_per_word": 1.389,
+          "chars_per_token": 4.704,
+          "bytes_per_token": 4.711
+        }
+      },
+      "by_language": {
+        "code": {
+          "docs": 74,
+          "tokens_per_word": 2.451,
+          "chars_per_token": 3.477,
+          "bytes_per_token": 3.478
+        },
+        "en": {
+          "docs": 191,
+          "tokens_per_word": 1.375,
+          "chars_per_token": 4.766,
+          "bytes_per_token": 4.776
+        },
+        "fr": {
+          "docs": 46,
+          "tokens_per_word": 1.708,
+          "chars_per_token": 4.024,
+          "bytes_per_token": 4.145
+        },
+        "ja": {
+          "docs": 9,
+          "tokens_per_word": 23.171,
+          "chars_per_token": 1.606,
+          "bytes_per_token": 4.04
+        }
+      }
+    },
+    {
+      "name": "v02_8k",
+      "vocab_size": 8000,
+      "eval_tokens": 192322,
+      "eval_tokens_per_word": 2.427,
+      "eval_chars_per_token": 2.949,
+      "eval_bytes_per_token": 3.099,
+      "docs_per_512_ctx_est": 0.852,
+      "train_vocab_utilized": 7457,
+      "train_vocab_utilized_pct": 93.21,
+      "eval_vocab_utilized": 5922,
+      "encode_sec": 0.68,
+      "by_domain": {
+        "general": {
+          "docs": 76,
+          "tokens_per_word": 1.737,
+          "chars_per_token": 3.786,
+          "bytes_per_token": 3.79
+        },
+        "math": {
+          "docs": 38,
+          "tokens_per_word": 1.521,
+          "chars_per_token": 4.401,
+          "bytes_per_token": 4.425
+        },
+        "multilingual": {
+          "docs": 55,
+          "tokens_per_word": 5.79,
+          "chars_per_token": 1.401,
+          "bytes_per_token": 1.832
+        },
+        "programming": {
+          "docs": 74,
+          "tokens_per_word": 2.732,
+          "chars_per_token": 3.119,
+          "bytes_per_token": 3.12
+        },
+        "reasoning": {
+          "docs": 31,
+          "tokens_per_word": 1.465,
+          "chars_per_token": 4.333,
+          "bytes_per_token": 4.342
+        },
+        "science": {
+          "docs": 46,
+          "tokens_per_word": 1.602,
+          "chars_per_token": 4.078,
+          "bytes_per_token": 4.085
+        }
+      },
+      "by_language": {
+        "code": {
+          "docs": 74,
+          "tokens_per_word": 2.732,
+          "chars_per_token": 3.119,
+          "bytes_per_token": 3.12
+        },
+        "en": {
+          "docs": 191,
+          "tokens_per_word": 1.62,
+          "chars_per_token": 4.046,
+          "bytes_per_token": 4.055
+        },
+        "fr": {
+          "docs": 46,
+          "tokens_per_word": 2.226,
+          "chars_per_token": 3.087,
+          "bytes_per_token": 3.18
+        },
+        "ja": {
+          "docs": 9,
+          "tokens_per_word": 89.591,
+          "chars_per_token": 0.415,
+          "bytes_per_token": 1.045
+        }
+      },
+      "train_time_sec": 1.18,
+      "train_stats": {
+        "num_merges": 7740,
+        "vocab_size": 8000,
+        "unique_chunks": 16231,
+        "total_chars": 944161
+      }
+    },
+    {
+      "name": "v02_16k",
+      "vocab_size": 16000,
+      "eval_tokens": 181389,
+      "eval_tokens_per_word": 2.289,
+      "eval_chars_per_token": 3.127,
+      "eval_bytes_per_token": 3.286,
+      "docs_per_512_ctx_est": 0.903,
+      "train_vocab_utilized": 13655,
+      "train_vocab_utilized_pct": 85.34,
+      "eval_vocab_utilized": 8380,
+      "encode_sec": 0.7,
+      "by_domain": {
+        "general": {
+          "docs": 76,
+          "tokens_per_word": 1.598,
+          "chars_per_token": 4.116,
+          "bytes_per_token": 4.121
+        },
+        "math": {
+          "docs": 38,
+          "tokens_per_word": 1.426,
+          "chars_per_token": 4.694,
+          "bytes_per_token": 4.719
+        },
+        "multilingual": {
+          "docs": 55,
+          "tokens_per_word": 5.561,
+          "chars_per_token": 1.458,
+          "bytes_per_token": 1.908
+        },
+        "programming": {
+          "docs": 74,
+          "tokens_per_word": 2.594,
+          "chars_per_token": 3.285,
+          "bytes_per_token": 3.286
+        },
+        "reasoning": {
+          "docs": 31,
+          "tokens_per_word": 1.366,
+          "chars_per_token": 4.648,
+          "bytes_per_token": 4.656
+        },
+        "science": {
+          "docs": 46,
+          "tokens_per_word": 1.487,
+          "chars_per_token": 4.392,
+          "bytes_per_token": 4.399
+        }
+      },
+      "by_language": {
+        "code": {
+          "docs": 74,
+          "tokens_per_word": 2.594,
+          "chars_per_token": 3.285,
+          "bytes_per_token": 3.286
+        },
+        "en": {
+          "docs": 191,
+          "tokens_per_word": 1.501,
+          "chars_per_token": 4.365,
+          "bytes_per_token": 4.374
+        },
+        "fr": {
+          "docs": 46,
+          "tokens_per_word": 2.018,
+          "chars_per_token": 3.404,
+          "bytes_per_token": 3.506
+        },
+        "ja": {
+          "docs": 9,
+          "tokens_per_word": 88.838,
+          "chars_per_token": 0.419,
+          "bytes_per_token": 1.054
+        }
+      },
+      "train_time_sec": 1.55,
+      "train_stats": {
+        "num_merges": 15740,
+        "vocab_size": 16000,
+        "unique_chunks": 16231,
+        "total_chars": 944161
+      }
+    },
+    {
+      "name": "v02_24k",
+      "vocab_size": 18449,
+      "eval_tokens": 179872,
+      "eval_tokens_per_word": 2.27,
+      "eval_chars_per_token": 3.154,
+      "eval_bytes_per_token": 3.314,
+      "docs_per_512_ctx_est": 0.911,
+      "train_vocab_utilized": 14316,
+      "train_vocab_utilized_pct": 77.6,
+      "eval_vocab_utilized": 8649,
+      "encode_sec": 0.86,
+      "by_domain": {
+        "general": {
+          "docs": 76,
+          "tokens_per_word": 1.579,
+          "chars_per_token": 4.165,
+          "bytes_per_token": 4.169
+        },
+        "math": {
+          "docs": 38,
+          "tokens_per_word": 1.412,
+          "chars_per_token": 4.741,
+          "bytes_per_token": 4.766
+        },
+        "multilingual": {
+          "docs": 55,
+          "tokens_per_word": 5.529,
+          "chars_per_token": 1.467,
+          "bytes_per_token": 1.919
+        },
+        "programming": {
+          "docs": 74,
+          "tokens_per_word": 2.581,
+          "chars_per_token": 3.302,
+          "bytes_per_token": 3.303
+        },
+        "reasoning": {
+          "docs": 31,
+          "tokens_per_word": 1.345,
+          "chars_per_token": 4.718,
+          "bytes_per_token": 4.727
+        },
+        "science": {
+          "docs": 46,
+          "tokens_per_word": 1.468,
+          "chars_per_token": 4.45,
+          "bytes_per_token": 4.457
+        }
+      },
+      "by_language": {
+        "code": {
+          "docs": 74,
+          "tokens_per_word": 2.581,
+          "chars_per_token": 3.302,
+          "bytes_per_token": 3.303
+        },
+        "en": {
+          "docs": 191,
+          "tokens_per_word": 1.483,
+          "chars_per_token": 4.418,
+          "bytes_per_token": 4.428
+        },
+        "fr": {
+          "docs": 46,
+          "tokens_per_word": 1.987,
+          "chars_per_token": 3.458,
+          "bytes_per_token": 3.562
+        },
+        "ja": {
+          "docs": 9,
+          "tokens_per_word": 88.801,
+          "chars_per_token": 0.419,
+          "bytes_per_token": 1.054
+        }
+      },
+      "train_time_sec": 1.26,
+      "train_stats": {
+        "num_merges": 18189,
+        "vocab_size": 18449,
+        "unique_chunks": 16231,
+        "total_chars": 944161
+      }
+    }
+  ],
+  "resource_projection_50m": {
+    "target_tokens": 50000000,
+    "est_raw_utf8_text_mb": 204.2,
+    "est_memmap_uint16_mb": 95.4,
+    "est_train_time_1epoch_min": 13.4,
+    "est_peak_vram_gb": 2.0,
+    "target_optimizer_steps_16k_tok_per_step": 3051
+  }
+}

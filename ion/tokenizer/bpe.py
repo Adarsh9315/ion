@@ -166,7 +166,7 @@ class BPETokenizer:
         self._special_pattern = re.compile("(" + "|".join(escaped) + ")")
 
         # Cache per pre-token bytes chunk
-        self._encode_chunk_cached = lru_cache(maxsize=65536)(self._encode_chunk_uncached)
+        self._encode_chunk_cached = lru_cache(maxsize=262144)(self._encode_chunk_uncached)
 
     @property
     def pad_id(self) -> int:

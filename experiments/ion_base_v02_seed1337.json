@@ -1,0 +1,60 @@
+{
+  "model_config": {
+    "name": "ion-30m-v0.2",
+    "vocab_size": 16000,
+    "context_length": 512,
+    "d_model": 512,
+    "n_layers": 6,
+    "n_heads": 8,
+    "n_kv_heads": 8,
+    "d_ff": 1664,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "bias": false,
+    "tie_word_embeddings": true,
+    "init_std": 0.02
+  },
+  "parameter_counts": {
+    "total_parameters": 29825536,
+    "trainable_parameters": 29825536,
+    "non_embedding_parameters": 21633536,
+    "embedding_parameters": 8192000,
+    "lm_head_parameters": 0,
+    "transformer_blocks_parameters": 21633024,
+    "final_norm_parameters": 512,
+    "tied_embeddings": true
+  },
+  "train_config": {
+    "seed": 1337,
+    "micro_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "max_steps": 1020,
+    "learning_rate": 0.0006,
+    "min_learning_rate": 6e-05,
+    "warmup_steps": 150,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "mixed_precision": "auto",
+    "eval_interval": 250,
+    "eval_steps": 40,
+    "log_interval": 50,
+    "save_interval": 500,
+    "early_stopping_patience": 5,
+    "max_vram_gb": 7.5,
+    "max_temp_c": 86
+  },
+  "summary": {
+    "start_step": 1000,
+    "end_step": 1020,
+    "stopped_early": false,
+    "final_train_loss": 4.245600938796997,
+    "final_val_loss": 4.602754807472229,
+    "best_val_loss": 4.602754807472229,
+    "elapsed_sec": 9.24,
+    "peak_vram_mb": 2047.3,
+    "gpu_temp_c": 84
+  }
+}

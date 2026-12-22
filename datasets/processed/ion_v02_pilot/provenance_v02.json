@@ -1,0 +1,82 @@
+{
+  "pipeline_version": "v0.2",
+  "seed": 42,
+  "raw_documents_input": 50,
+  "rejected_disallowed_license": 0,
+  "quality_filter_rejections": {
+    "repetitive_lines": 1,
+    "too_few_words": 13
+  },
+  "deduplication": {
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 1
+  },
+  "train_chunks_before_balance": 545,
+  "split_chunk_counts": {
+    "train": 544,
+    "val": 193,
+    "test": 127
+  },
+  "split_source_group_counts": {
+    "train": 31,
+    "val": 9,
+    "test": 8
+  },
+  "source_group_overlap_train_val": 0,
+  "source_group_overlap_train_test": 0,
+  "source_group_overlap_val_test": 0,
+  "token_counts": {
+    "train": 230787,
+    "val": 80299,
+    "test": 59522
+  },
+  "dtype": "uint16",
+  "vocab_size": 16000,
+  "domains_by_split": {
+    "train": {
+      "science": 109,
+      "general": 136,
+      "multilingual": 54,
+      "math": 82,
+      "programming": 109,
+      "reasoning": 54
+    },
+    "val": {
+      "science": 30,
+      "general": 40,
+      "reasoning": 31,
+      "math": 10,
+      "multilingual": 46,
+      "programming": 36
+    },
+    "test": {
+      "programming": 38,
+      "general": 36,
+      "math": 28,
+      "science": 16,
+      "multilingual": 9
+    }
+  },
+  "languages_by_split": {
+    "train": {
+      "en": 382,
+      "de": 18,
+      "code": 109,
+      "fr": 35
+    },
+    "val": {
+      "en": 111,
+      "fr": 46,
+      "code": 36
+    },
+    "test": {
+      "code": 38,
+      "en": 80,
+      "ja": 9
+    }
+  },
+  "licenses": {
+    "CC-BY-SA-4.0": 716,
+    "PSF-2.0": 148
+  }
+}

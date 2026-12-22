@@ -41,6 +41,7 @@ class TrainConfig:
     eval_steps: int = 20
     log_interval: int = 10
     save_interval: int = 250
+    early_stopping_patience: int | None = None
     max_vram_gb: float = 7.5
     max_temp_c: int = 88
 
@@ -180,6 +181,8 @@ class IONTrainer:
         t0 = time.perf_counter()
         last_train_loss = float("nan")
         last_val_loss: float | None = None
+        no_improve_evals = 0
+        stopped_early = False
 
         while self.step < self.config.max_steps:
             lr = get_lr(
@@ -258,6 +261,7 @@ class IONTrainer:
                 last_val_loss = step_val_loss
                 if step_val_loss < self.best_val_loss:
                     self.best_val_loss = step_val_loss
+                    no_improve_evals = 0
                     save_checkpoint(
                         self.checkpoint_dir / "best.pt",
                         self.model,
@@ -267,6 +271,8 @@ class IONTrainer:
                         best_val_loss=self.best_val_loss,
                         train_config=self.config.to_dict(),
                     )
+                else:
+                    no_improve_evals += 1
 
             if should_log or should_eval:
                 dt = time.perf_counter() - t0
@@ -308,10 +314,32 @@ class IONTrainer:
                     train_config=self.config.to_dict(),
                 )
 
+            if (
+                should_eval
+                and self.config.early_stopping_patience is not None
+                and no_improve_evals >= self.config.early_stopping_patience
+            ):
+                stopped_early = True
+                save_checkpoint(
+                    self.checkpoint_dir / "latest.pt",
+                    self.model,
+                    optimizer=self.optimizer,
+                    scaler=self.scaler,
+                    step=self.step,
+                    best_val_loss=self.best_val_loss,
+                    train_config=self.config.to_dict(),
+                )
+                if verbose:
+                    print(
+                        f"[early_stop] No val_loss improvement for {no_improve_evals} evaluations; stopping at step {self.step}"
+                    )
+                break
+
         final_gpu = query_gpu_stats(self.device)
         return {
             "start_step": start_step,
             "end_step": self.step,
+            "stopped_early": stopped_early,
             "final_train_loss": last_train_loss,
             "final_val_loss": last_val_loss,
             "best_val_loss": self.best_val_loss,

@@ -10,10 +10,10 @@
   - [ion_base_v01_exp01.json](file:///D:/code/llms/ion/experiments/ion_base_v01_exp01.json)
 
 ## 2. Split Isolation & Anti-Leakage Rules
-- All tasks are divided by disjoint task family & entry-point function name into:
-  - `train_warmup` (`28` tasks, 4/category): shared Stage-0 format warmup only.
-  - `train_evolve` (`84` tasks, 12/category, 4 per difficulty): training pool for Conditions A–D.
-  - `hidden_eval` (`42` tasks, 6/category, 2 per difficulty): strictly held-out evaluation set.
+- All `246` tasks are divided by disjoint task family & entry-point function name into:
+  - `train_warmup` (`60` tasks, difficulties `1–2`): shared Stage-0 format warmup (`75` steps, `lr=4e-4 -> 1e-4`, `warmup_steps=7`).
+  - `train_evolve` (`144` tasks, difficulties `1–3`): training pool for Conditions A–D.
+  - `hidden_eval` (`42` tasks, `6` per category, `2` per difficulty): strictly held-out evaluation set.
 - `verify_no_split_leakage` enforces `0` overlap in `task_id`, `entry_point`, and `provenance_hash` before any training begins.
 - All reference solutions are verified by executing their deterministic test suites inside the isolated sandbox prior to experiment launch.
 

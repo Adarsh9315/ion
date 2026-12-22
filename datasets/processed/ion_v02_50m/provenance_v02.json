@@ -1,0 +1,102 @@
+{
+  "pipeline_version": "v0.2",
+  "seed": 42,
+  "raw_documents_input": 59272,
+  "rejected_disallowed_license": 0,
+  "quality_filter_rejections": {
+    "too_few_words": 281,
+    "repetitive_lines": 473,
+    "low_text_ratio": 15
+  },
+  "deduplication": {
+    "exact_duplicates_removed": 215,
+    "near_duplicates_removed": 1417
+  },
+  "train_chunks_before_balance": 112592,
+  "split_chunk_counts": {
+    "train": 112592,
+    "val": 3861,
+    "test": 3470
+  },
+  "split_source_group_counts": {
+    "train": 17037,
+    "val": 740,
+    "test": 740
+  },
+  "source_group_overlap_train_val": 0,
+  "source_group_overlap_train_test": 0,
+  "source_group_overlap_val_test": 0,
+  "token_counts": {
+    "train": 55602954,
+    "val": 2722796,
+    "test": 2051440
+  },
+  "dtype": "uint16",
+  "vocab_size": 16000,
+  "domains_by_split": {
+    "train": {
+      "general": 11984,
+      "math": 14254,
+      "science": 14825,
+      "programming": 38303,
+      "reasoning": 22059,
+      "multilingual": 11167
+    },
+    "val": {
+      "general": 631,
+      "math": 821,
+      "science": 778,
+      "programming": 314,
+      "reasoning": 852,
+      "multilingual": 465
+    },
+    "test": {
+      "general": 493,
+      "math": 471,
+      "science": 725,
+      "programming": 365,
+      "reasoning": 918,
+      "multilingual": 498
+    }
+  },
+  "languages_by_split": {
+    "train": {
+      "en": 62545,
+      "code": 39063,
+      "ja": 847,
+      "de": 3264,
+      "es": 3430,
+      "fr": 3441,
+      "ru": 2
+    },
+    "val": {
+      "en": 3044,
+      "code": 354,
+      "fr": 86,
+      "es": 148,
+      "de": 183,
+      "ja": 46
+    },
+    "test": {
+      "en": 2571,
+      "code": 412,
+      "de": 111,
+      "fr": 146,
+      "es": 178,
+      "ja": 52
+    }
+  },
+  "licenses": {
+    "ODC-BY": 28654,
+    "CC-BY-SA-4.0": 28458,
+    "MIT": 38982,
+    "Apache-2.0": 23829
+  },
+  "tokenizer_train_stats": {
+    "num_merges": 15740,
+    "vocab_size": 16000,
+    "unique_chunks": 237393,
+    "total_chars": 28781192
+  },
+  "total_prep_sec": 321.6
+}

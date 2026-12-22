@@ -16,7 +16,7 @@ Chronological engineering and research record for Phase 9 (`research/ion-evolve-
 
 ## Entry 3 — Prompt Refactor & Pilot v2
 - Switched task/correction prompts to HumanEval-style signature completion (`<|solution|>\ndef <entry_point>(...):\n`) and verified all 154 initial tasks in sandbox.
-- **Pilot v2 finding** (`task-245`): Eliminated `wrong_signature_or_missing_entrypoint` (`0` occurrences) and revealed genuine code failures (`name_or_import_error`: `131`, `complete_logic_failure`: `30`, `partial_logic_failure`: `29`, `boundary_edge_case_failure`: `17`, `syntax_error`: `15`, `missing_exception_handling`: `11`). However, `28` warmup tasks overfit (`loss=0.0196`) and produced `0/240` passing rollouts (`B_curriculum` solved `1/14` unseen tasks = `7.14%`, while `C` was skipped).
+- **Pilot v2 finding** (`task-245`): Eliminated `wrong_signature_or_missing_entrypoint` (`0` occurrences) and revealed genuine code failures across `240` rollouts (`name_or_import_error`: `131`, `complete_logic_failure`: `30`, `partial_logic_failure`: `29`, `boundary_edge_case_failure`: `17`, `syntax_error`: `15`, `missing_exception_handling`: `11`, `indentation_error`: `6`, `type_or_signature_error`: `1`). However, `60` warmup steps overfit (`loss=0.0384`) and produced `0/240` passing rollouts on the first 60 evolve tasks (`B_curriculum` solved `1/14` unseen tasks = `7.14%`, `C` was skipped with `0` examples, and `D` trained on `150` failure-correction traces).
 
 ## Entry 4 — Compositional Task Expansion & Batched Decoding
 - Expanded `train_warmup` (`28 -> 60`) and `train_evolve` (`84 -> 144`) with parameterized compositional variations while keeping all `42` `hidden_eval` tasks untouched and verified disjoint (`246` total verified tasks).

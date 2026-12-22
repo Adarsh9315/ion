@@ -20,8 +20,8 @@ Pilot data: [evolve_pilot_results.json](file:///D:/code/llms/ion/experiments/evo
 ### Baselines (Single Run)
 | Model | Greedy Pass@1 | Sampled Pass@1 | Pass@3 | Failure Recovery | Inference Latency |
 |---|---:|---:|---:|---:|---:|
-| `ION v0.1 Base` (untouched) | `0.0000` | `0.0000` | `0.0000` | `0.0000` (`0/42`) | `—` |
-| `Shared Stage-0 Warmup` | `0.0000` | `0.0000` | `0.0000` | `0.0000` (`0/42`) | `—` |
+| `ION v0.1 Base` (untouched) | `0.0000` | `0.0000` | `0.0000` | `0.0000` (`0/42`) | `68.27 ms` (`1,046.8 tok/s`) |
+| `Shared Stage-0 Warmup` | `0.0000` | `0.0000` | `0.0000` | `0.0000` (`0/42`) | `53.95 ms` (`685.7 tok/s`) |
 
 ### Controlled Conditions (`n = 3` Seeds)
 | Condition | Examples | Greedy Pass@1 (Mean ± Std [95% CI]) | Sampled Pass@1 | Pass@3 | Failure Recovery |
@@ -31,7 +31,7 @@ Pilot data: [evolve_pilot_results.json](file:///D:/code/llms/ion/experiments/evo
 | **C: Success-Only** | 11 | `0.0000 ± 0.0000 [±0.0000]` | `0.0000 ± 0.0000` | `0.0000 ± 0.0000` | `0.0000 ± 0.0000` |
 | **D: ION Evolve** | 685* | `0.0079 ± 0.0137 [±0.0341]` | `0.0000 ± 0.0000` | `0.0000 ± 0.0000` | `0.0000 ± 0.0000` |
 
-*\*Condition D combines the `11` verified passing rollouts (upsampled 1:1) with categorized failure-feedback + verified correction traces.*
+*\*Condition D combines the `11` unique verified passing rollouts repeated `31x` (`341` examples) with `344` unique categorized failure-feedback + verified correction traces (`685` total).*
 
 ### Per-Seed Solved Tasks (`hidden_eval`)
 - `A_standard_sft` (`seed=2026`): `ion_task_105_require_non_negative` (greedy Pass@1) + `ion_task_021_interleave_lists` (recovered on feedback). Seeds `42` and `1337`: `0/42`.
@@ -48,7 +48,7 @@ Pilot data: [evolve_pilot_results.json](file:///D:/code/llms/ion/experiments/evo
 | **C: Success-Only** | `299,295 ± 968` | `11.44 ± 0.69` | `1,242.8 ± 0.0` | `38.76 ± 5.77` |
 | **D: ION Evolve** | `494,038 ± 5,988` | `14.50 ± 0.15` | `2,181.3 ± 3.7` | `58.32 ± 2.19` |
 
-All runs remained safely within the RTX 3070 `8GB` VRAM limit (`<= 2.18 GB` peak) and thermal guard (`54°C–83°C`).
+All runs remained safely within the RTX 3070 `8GB` VRAM limit (`<= 2.18 GB` peak) and thermal guard (`54°C–83°C`, mean `72.4°C` across logged steps).
 
 ---
 

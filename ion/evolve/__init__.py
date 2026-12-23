@@ -4,6 +4,7 @@ from ion.evolve.sandbox import ExecutionResult, execute_in_sandbox, extract_pyth
 from ion.evolve.tasks import CodingTask, build_task_suite, verify_no_split_leakage
 from ion.evolve.feedback import (
     AttemptRecord,
+    canonical_failure_bucket,
     classify_failure,
     evaluate_and_record_attempt,
     format_correction_example,
@@ -17,6 +18,7 @@ __all__ = [
     "CodingTask",
     "ExecutionResult",
     "build_task_suite",
+    "canonical_failure_bucket",
     "classify_failure",
     "evaluate_and_record_attempt",
     "execute_in_sandbox",

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 import math
+import subprocess
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -13,13 +15,14 @@ import torch
 
 from ion.evolve.feedback import (
     AttemptRecord,
+    canonical_failure_bucket,
     evaluate_and_record_attempt,
     format_feedback_prompt,
     format_task_prompt,
     reconstruct_candidate,
 )
 from ion.evolve.sandbox import execute_in_sandbox
-from ion.evolve.tasks import CodingTask
+from ion.evolve.tasks import CodingTask, verify_no_split_leakage
 from ion.inference import GenerationConfig, IONGenerator
 
 
@@ -234,3 +237,266 @@ def summarize_multi_seed(values: list[float]) -> dict[str, float]:
     t_crit = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776}.get(len(arr), 1.96)
     ci95 = t_crit * std / math.sqrt(len(arr))
     return {"mean": round(mean, 4), "std": round(std, 4), "ci95": round(ci95, 4)}
+
+
+def verify_no_eval_leakage_in_files(
+    train_tasks: list[CodingTask],
+    eval_tasks: list[CodingTask],
+    corpus_jsonl_paths: list[Path] | None = None,
+) -> dict[str, Any]:
+    """Verify hidden_eval tasks do not overlap train tasks or pretraining corpus files."""
+    split_res = verify_no_split_leakage(train_tasks, eval_tasks)
+    eval_prompts = {t.prompt.strip() for t in eval_tasks}
+    eval_solutions = {t.reference_solution.strip() for t in eval_tasks}
+    eval_exact_sigs = {t.reference_solution.strip().splitlines()[0].strip() for t in eval_tasks}
+    eval_entry_defs = {f"def {t.entry_point}(" for t in eval_tasks}
+
+    corpus_prompt_hits = 0
+    corpus_solution_hits = 0
+    corpus_exact_sig_hits = 0
+    corpus_homonym_def_hits = 0
+    checked_files: list[str] = []
+
+    for fp in corpus_jsonl_paths or []:
+        if not fp.exists():
+            continue
+        checked_files.append(str(fp))
+        with fp.open("r", encoding="utf-8") as f:
+            for line in f:
+                txt = line
+                try:
+                    row = json.loads(line)
+                    txt = row.get("text") or row.get("prompt") or ""
+                except Exception:
+                    pass
+                for p in eval_prompts:
+                    if p in txt:
+                        corpus_prompt_hits += 1
+                for sol in eval_solutions:
+                    if sol in txt:
+                        corpus_solution_hits += 1
+                for sig in eval_exact_sigs:
+                    if sig in txt:
+                        corpus_exact_sig_hits += 1
+                for hdef in eval_entry_defs:
+                    if hdef in txt:
+                        corpus_homonym_def_hits += 1
+
+    if corpus_prompt_hits or corpus_solution_hits or corpus_exact_sig_hits:
+        raise AssertionError(
+            f"Hidden eval leakage found in corpus files! prompt={corpus_prompt_hits}, sol={corpus_solution_hits}, exact_sig={corpus_exact_sig_hits}"
+        )
+
+    return {
+        **split_res,
+        "corpus_files_checked": checked_files,
+        "corpus_prompt_hits": corpus_prompt_hits,
+        "corpus_solution_hits": corpus_solution_hits,
+        "corpus_exact_sig_hits": corpus_exact_sig_hits,
+        "corpus_homonym_def_hits": corpus_homonym_def_hits,
+        "leak_free": True,
+    }
+
+
+def _set_eval_seed(seed: int) -> None:
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
+def evaluate_hidden_independent(
+    checkpoint_path: str | Path,
+    tokenizer_path: str | Path,
+    eval_tasks: list[CodingTask],
+    sample_config: GenerationConfig | None = None,
+    max_new_tokens: int = 112,
+    pass3_num_samples: int = 3,
+    seed: int = 42,
+    batch_size: int = 16,
+    output_json_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Run independent greedy Pass@1, sampled Pass@1, and sampled Pass@3 evaluation on hidden_eval."""
+    if pass3_num_samples < 3:
+        raise ValueError(f"pass3_num_samples must be >= 3, got {pass3_num_samples}")
+
+    gen = IONGenerator.from_checkpoint(checkpoint_path, tokenizer_path)
+    greedy_cfg = GenerationConfig(max_new_tokens=max_new_tokens, do_sample=False, stop_on_eos=True)
+    if sample_config is None:
+        s_cfg = GenerationConfig(
+            max_new_tokens=max_new_tokens,
+            temperature=0.7,
+            top_k=50,
+            top_p=0.9,
+            repetition_penalty=1.0,
+            do_sample=True,
+            stop_on_eos=True,
+        )
+    else:
+        s_cfg = sample_config
+
+    prompts = [format_task_prompt(t) for t in eval_tasks]
+
+    # 1. Greedy Pass@1 (deterministic)
+    _set_eval_seed(seed)
+    greedy_texts, greedy_lens, greedy_ms = generate_completions_batch(
+        gen, prompts, greedy_cfg, batch_size=batch_size
+    )
+
+    # 2. Independent Sampled Pass@1 (dedicated seed = seed + 1000)
+    pass1_seed = seed + 1000
+    _set_eval_seed(pass1_seed)
+    p1_texts, p1_lens, p1_ms = generate_completions_batch(
+        gen, prompts, s_cfg, batch_size=batch_size
+    )
+
+    # 3. Independent Sampled Pass@3 (dedicated seed = seed + 10000, n = pass3_num_samples)
+    pass3_seed = seed + 10000
+    _set_eval_seed(pass3_seed)
+    p3_prompts: list[str] = []
+    for p in prompts:
+        p3_prompts.extend([p] * pass3_num_samples)
+    p3_texts, p3_lens, p3_ms = generate_completions_batch(
+        gen, p3_prompts, s_cfg, batch_size=batch_size
+    )
+
+    # Execute and score every candidate in isolated sandbox
+    cat_stats: dict[str, dict[str, list[float]]] = defaultdict(lambda: {"greedy": [], "sampled_p1": [], "pass3": []})
+    diff_stats: dict[str, dict[str, list[float]]] = defaultdict(lambda: {"greedy": [], "sampled_p1": [], "pass3": []})
+    greedy_bucket_counts: Counter[str] = Counter()
+    greedy_fine_counts: Counter[str] = Counter()
+    sampled_p1_bucket_counts: Counter[str] = Counter()
+    per_task: list[dict[str, Any]] = []
+
+    for idx, task in enumerate(eval_tasks):
+        # Greedy
+        rec_g = evaluate_and_record_attempt(task, greedy_texts[idx])
+        g_code = rec_g.model_generated_attempt
+        g_exec = rec_g.execution_result
+        g_ok = bool(g_exec["passed"])
+        from ion.evolve.sandbox import ExecutionResult
+        g_res_obj = ExecutionResult(**g_exec)
+        g_bucket = canonical_failure_bucket(g_code, g_res_obj)
+        greedy_bucket_counts[g_bucket] += 1
+        if not g_ok:
+            greedy_fine_counts[rec_g.failure_category] += 1
+
+        # Independent Sampled Pass@1
+        p1_code = reconstruct_candidate(task, p1_texts[idx])
+        p1_res = execute_in_sandbox(p1_code, task.entry_point, task.test_cases)
+        p1_ok = bool(p1_res.passed)
+        p1_bucket = canonical_failure_bucket(p1_code, p1_res)
+        sampled_p1_bucket_counts[p1_bucket] += 1
+
+        # Independent Sampled Pass@3
+        p3_pass_count = 0
+        p3_buckets: list[str] = []
+        base_i = idx * pass3_num_samples
+        for s_off in range(pass3_num_samples):
+            c_code = reconstruct_candidate(task, p3_texts[base_i + s_off])
+            c_res = execute_in_sandbox(c_code, task.entry_point, task.test_cases)
+            p3_buckets.append(canonical_failure_bucket(c_code, c_res))
+            if c_res.passed:
+                p3_pass_count += 1
+        p3_score = estimate_pass_at_k(pass3_num_samples, p3_pass_count, 3)
+
+        cat_stats[task.category]["greedy"].append(float(g_ok))
+        cat_stats[task.category]["sampled_p1"].append(float(p1_ok))
+        cat_stats[task.category]["pass3"].append(p3_score)
+
+        dkey = str(task.difficulty)
+        diff_stats[dkey]["greedy"].append(float(g_ok))
+        diff_stats[dkey]["sampled_p1"].append(float(p1_ok))
+        diff_stats[dkey]["pass3"].append(p3_score)
+
+        per_task.append(
+            {
+                "task_id": task.task_id,
+                "category": task.category,
+                "difficulty": task.difficulty,
+                "entry_point": task.entry_point,
+                "greedy": {
+                    "passed": g_ok,
+                    "num_passed": g_exec["num_passed"],
+                    "num_total": g_exec["num_total"],
+                    "failure_bucket": g_bucket,
+                    "failure_category": rec_g.failure_category,
+                    "code": g_code,
+                },
+                "sampled_pass_at_1": {
+                    "passed": p1_ok,
+                    "num_passed": p1_res.num_passed,
+                    "num_total": p1_res.num_total,
+                    "failure_bucket": p1_bucket,
+                    "code": p1_code,
+                },
+                "sampled_pass_at_3": {
+                    "num_passed_samples": p3_pass_count,
+                    "total_samples": pass3_num_samples,
+                    "pass_at_3": round(p3_score, 4),
+                    "failure_buckets": p3_buckets,
+                },
+            }
+        )
+
+    n = max(1, len(eval_tasks))
+    try:
+        git_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+    except Exception:
+        git_sha = "unknown"
+
+    report: dict[str, Any] = {
+        "checkpoint": str(checkpoint_path),
+        "tokenizer": str(tokenizer_path),
+        "git_sha": git_sha,
+        "num_tasks": len(eval_tasks),
+        "seeds": {"base": seed, "sampled_pass_at_1": pass1_seed, "sampled_pass_at_3": pass3_seed},
+        "generation_settings": {
+            "greedy": greedy_cfg.__dict__,
+            "sampled": s_cfg.__dict__,
+            "pass3_num_samples": pass3_num_samples,
+        },
+        "metrics": {
+            "greedy_pass_at_1": round(sum(t["greedy"]["passed"] for t in per_task) / n, 4),
+            "greedy_passed_count": sum(int(t["greedy"]["passed"]) for t in per_task),
+            "independent_sampled_pass_at_1": round(sum(t["sampled_pass_at_1"]["passed"] for t in per_task) / n, 4),
+            "independent_sampled_pass_at_1_count": sum(int(t["sampled_pass_at_1"]["passed"]) for t in per_task),
+            "independent_pass_at_3": round(sum(t["sampled_pass_at_3"]["pass_at_3"] for t in per_task) / n, 4),
+        },
+        "by_category": {
+            cat: {
+                "num_tasks": len(vals["greedy"]),
+                "greedy_pass_at_1": round(sum(vals["greedy"]) / len(vals["greedy"]), 4),
+                "sampled_pass_at_1": round(sum(vals["sampled_p1"]) / len(vals["sampled_p1"]), 4),
+                "pass_at_3": round(sum(vals["pass3"]) / len(vals["pass3"]), 4),
+            }
+            for cat, vals in sorted(cat_stats.items())
+        },
+        "by_difficulty": {
+            d: {
+                "num_tasks": len(vals["greedy"]),
+                "greedy_pass_at_1": round(sum(vals["greedy"]) / len(vals["greedy"]), 4),
+                "sampled_pass_at_1": round(sum(vals["sampled_p1"]) / len(vals["sampled_p1"]), 4),
+                "pass_at_3": round(sum(vals["pass3"]) / len(vals["pass3"]), 4),
+            }
+            for d, vals in sorted(diff_stats.items())
+        },
+        "failure_classification": {
+            "greedy_buckets": dict(greedy_bucket_counts),
+            "greedy_fine_categories": dict(greedy_fine_counts),
+            "sampled_pass_at_1_buckets": dict(sampled_p1_bucket_counts),
+        },
+        "latency_and_throughput": {
+            "greedy_total_ms": round(greedy_ms, 1),
+            "sampled_p1_total_ms": round(p1_ms, 1),
+            "sampled_p3_total_ms": round(p3_ms, 1),
+            "total_generated_tokens": sum(greedy_lens) + sum(p1_lens) + sum(p3_lens),
+        },
+        "per_task_results": per_task,
+    }
+
+    if output_json_path is not None:
+        out_p = Path(output_json_path)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return report

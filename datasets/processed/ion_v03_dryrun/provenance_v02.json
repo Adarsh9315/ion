@@ -1,0 +1,94 @@
+{
+  "pipeline_version": "v0.2",
+  "seed": 42,
+  "raw_documents_input": 1193,
+  "rejected_disallowed_license": 0,
+  "quality_filter_rejections": {
+    "too_few_words": 40,
+    "low_text_ratio": 3
+  },
+  "deduplication": {
+    "exact_duplicates_removed": 0,
+    "near_duplicates_removed": 1
+  },
+  "train_chunks_before_balance": 1068,
+  "split_chunk_counts": {
+    "train": 1068,
+    "val": 169,
+    "test": 175
+  },
+  "split_source_group_counts": {
+    "train": 54,
+    "val": 8,
+    "test": 6
+  },
+  "source_group_overlap_train_val": 0,
+  "source_group_overlap_train_test": 0,
+  "source_group_overlap_val_test": 0,
+  "token_counts": {},
+  "dtype": null,
+  "vocab_size": null,
+  "domains_by_split": {
+    "train": {
+      "data_structures": 5,
+      "code_repair": 1,
+      "code_transformations": 1,
+      "algorithms": 1,
+      "science": 82,
+      "math": 48,
+      "reasoning": 36,
+      "general": 148,
+      "programming": 658,
+      "multilingual": 88
+    },
+    "val": {
+      "data_structures": 1,
+      "algorithms": 1,
+      "science": 28,
+      "math": 36,
+      "reasoning": 29,
+      "general": 45,
+      "multilingual": 8,
+      "programming": 21
+    },
+    "test": {
+      "data_structures": 1,
+      "science": 40,
+      "math": 42,
+      "general": 46,
+      "multilingual": 33,
+      "programming": 13
+    }
+  },
+  "languages_by_split": {
+    "train": {
+      "code": 663,
+      "en": 318,
+      "fr": 67,
+      "es": 1,
+      "de": 19
+    },
+    "val": {
+      "code": 23,
+      "en": 137,
+      "de": 1,
+      "ja": 8
+    },
+    "test": {
+      "code": 14,
+      "en": 130,
+      "fr": 30,
+      "es": 1
+    }
+  },
+  "licenses": {
+    "MIT": 11,
+    "CC-BY-SA-4.0": 851,
+    "PSF-2.0": 550
+  },
+  "sanitized_hidden_eval": {
+    "prompt_match": 0,
+    "solution_match": 0,
+    "homonym_def_match": 0
+  }
+}

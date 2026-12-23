@@ -104,6 +104,24 @@ def classify_failure(task: CodingTask, attempt_code: str, exec_res: ExecutionRes
     return primary, list(dict.fromkeys(signals))
 
 
+def canonical_failure_bucket(attempt_code: str, exec_res: ExecutionResult) -> str:
+    """Map an execution result to canonical {passed, empty, syntax, import, runtime, timeout, logical}."""
+    if exec_res.passed:
+        return "passed"
+    if not attempt_code.strip():
+        return "empty"
+    if exec_res.timed_out:
+        return "timeout"
+    if not exec_res.syntax_valid:
+        return "syntax"
+    exc = exec_res.exception_type or ""
+    if exc in ("ImportError", "ModuleNotFoundError"):
+        return "import"
+    if exc in ("AssertionError", ""):
+        return "logical"
+    return "runtime"
+
+
 def split_signature_and_body(solution: str) -> tuple[str, str]:
     """Split a single-function Python solution into (def_signature_line, body)."""
     lines = solution.strip().splitlines()

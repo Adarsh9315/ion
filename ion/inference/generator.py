@@ -21,8 +21,41 @@ class GenerationConfig:
     temperature: float = 0.8
     top_k: int = 40
     top_p: float = 0.9
+    repetition_penalty: float = 1.0
+    no_repeat_ngram_size: int = 0
     do_sample: bool = True
     stop_on_eos: bool = True
+
+
+def _apply_repetition_controls(
+    logits: torch.Tensor,
+    sequences: list[list[int]],
+    repetition_penalty: float,
+    no_repeat_ngram_size: int,
+) -> torch.Tensor:
+    """Apply CTRL repetition penalty and n-gram repetition blocking to [batch, vocab] logits."""
+    if repetition_penalty == 1.0 and no_repeat_ngram_size <= 0:
+        return logits
+
+    logits = logits.clone()
+    for b, seq in enumerate(sequences):
+        if not seq:
+            continue
+        if repetition_penalty != 1.0:
+            seen = torch.tensor(sorted(set(seq)), dtype=torch.long, device=logits.device)
+            vals = logits[b, seen]
+            logits[b, seen] = torch.where(vals < 0, vals * repetition_penalty, vals / repetition_penalty)
+        if no_repeat_ngram_size >= 2 and len(seq) >= no_repeat_ngram_size - 1:
+            prefix_len = no_repeat_ngram_size - 1
+            tail = tuple(seq[-prefix_len:])
+            banned: list[int] = []
+            for idx in range(len(seq) - no_repeat_ngram_size + 1):
+                if tuple(seq[idx : idx + prefix_len]) == tail:
+                    banned.append(seq[idx + prefix_len])
+            if banned:
+                banned_t = torch.tensor(banned, dtype=torch.long, device=logits.device)
+                logits[b, banned_t] = float("-inf")
+    return logits
 
 
 def _filter_top_k_top_p(logits: torch.Tensor, top_k: int, top_p: float) -> torch.Tensor:
@@ -103,6 +136,9 @@ class IONGenerator:
 
         for _ in range(cfg.max_new_tokens):
             next_logits = logits[:, -1, :].float()  # [1, vocab_size]
+            next_logits = _apply_repetition_controls(
+                next_logits, [generated], cfg.repetition_penalty, cfg.no_repeat_ngram_size
+            )
 
             if not cfg.do_sample or cfg.temperature <= 0.0:
                 next_token = torch.argmax(next_logits, dim=-1, keepdim=True)
@@ -192,6 +228,10 @@ class IONGenerator:
 
         for _ in range(cfg.max_new_tokens):
             next_logits = logits[:, -1, :].float()
+            full_seqs = [list(orig) + gen for orig, gen in zip(prompts, gen_tokens)]
+            next_logits = _apply_repetition_controls(
+                next_logits, full_seqs, cfg.repetition_penalty, cfg.no_repeat_ngram_size
+            )
             if not cfg.do_sample or cfg.temperature <= 0.0:
                 next_token = torch.argmax(next_logits, dim=-1, keepdim=True)
             else:

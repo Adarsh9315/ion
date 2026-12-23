@@ -1,0 +1,236 @@
+{
+  "seed": 42,
+  "base_prompts": 12,
+  "hidden_eval_tasks": 42,
+  "regimes": [
+    {
+      "regime": "1_greedy",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 94.33,
+        "mean_rep_4gram": 0.7251,
+        "mean_distinct_2": 0.2235,
+        "output_diversity_unique_ratio": 0.3333,
+        "latency_ms_per_prompt": 99.07,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 28.95,
+        "mean_rep_4gram": 0.0171,
+        "mean_distinct_2": 0.9221,
+        "syntax_valid_rate": 0.7619,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 15,
+          "runtime": 17,
+          "syntax": 10
+        },
+        "latency_ms_per_task": 60.15
+      },
+      "sample_prose": " the evolution of the universe. The theory of physics is the first to study the evolution of the universe, and the first to study the evolution of the universe.",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if b:\n        return b.__dict__\n    return b.__dict__\n    return b.__dict__\n    re"
+    },
+    {
+      "regime": "2_temp_0.7",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 85.08,
+        "mean_rep_4gram": 0.1826,
+        "mean_distinct_2": 0.7057,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 106.76,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 28.6,
+        "mean_rep_4gram": 0.0353,
+        "mean_distinct_2": 0.9171,
+        "syntax_valid_rate": 0.7857,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 9,
+          "runtime": 24,
+          "syntax": 9
+        },
+        "latency_ms_per_task": 59.33
+      },
+      "sample_prose": " the system of the universe, namely the science of the universe, is the object of the universe. According to the Bedurian system, the system is the apparent pri",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    return [a.ndawn(b.shape[0] for b in b.shape\n    return [a.ndawn(b.shape[1])\n    re"
+    },
+    {
+      "regime": "3_temp_0.8_top_p_0.9",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 84.56,
+        "mean_rep_4gram": 0.1544,
+        "mean_distinct_2": 0.7389,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 109.36,
+        "base_code_syntax_valid_rate": 0.6667
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 29.45,
+        "mean_rep_4gram": 0.0389,
+        "mean_distinct_2": 0.9147,
+        "syntax_valid_rate": 0.7857,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 9,
+          "runtime": 24,
+          "syntax": 9
+        },
+        "latency_ms_per_task": 62.15
+      },
+      "sample_prose": " the system of the universe, namely the science of the universe, is the object of the universe. According to the Baiur-Thermodynamics, the system of physics has",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    return [a.nda.bounds.in_index(a._to_index(b._to_index(a._to_index(b._to_index(a._t"
+    },
+    {
+      "regime": "4_temp_0.7_top_k_50",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 86.97,
+        "mean_rep_4gram": 0.2543,
+        "mean_distinct_2": 0.6153,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 107.47,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 28.4,
+        "mean_rep_4gram": 0.0411,
+        "mean_distinct_2": 0.9132,
+        "syntax_valid_rate": 0.7381,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 10,
+          "runtime": 21,
+          "syntax": 11
+        },
+        "latency_ms_per_task": 61.31
+      },
+      "sample_prose": " the system of the universe, namely the science of the universe, is the unit of the universe. According to the Bedurian system, the system is the unit of the un",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    return [a.ndawn(b.shape[0] for b in b.shape\n    return [a.ndawn(b.shape[1])\n    re"
+    },
+    {
+      "regime": "5_temp_0.7_top_p_0.9_rep_1.15",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 82.36,
+        "mean_rep_4gram": 0.0348,
+        "mean_distinct_2": 0.9106,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 130.44,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 28.6,
+        "mean_rep_4gram": 0.0151,
+        "mean_distinct_2": 0.9386,
+        "syntax_valid_rate": 0.6667,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 10,
+          "runtime": 17,
+          "syntax": 14,
+          "timeout": 1
+        },
+        "latency_ms_per_task": 76.22
+      },
+      "sample_prose": " the system of quantum theory, namely the science of the universe. As we examine this approach, it is possible to understand the world of a system and how the n",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    return [a for a in c.values if isinstance(a, list) else [a, b]"
+    },
+    {
+      "regime": "6_combined_sampling_rep_controls",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 4,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 77.61,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9195,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 135.83,
+        "base_code_syntax_valid_rate": 0.5833
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 29.05,
+        "mean_rep_4gram": 0.0005,
+        "mean_distinct_2": 0.9515,
+        "syntax_valid_rate": 0.5476,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 8,
+          "runtime": 15,
+          "syntax": 19
+        },
+        "latency_ms_per_task": 96.33
+      },
+      "sample_prose": " the system of quantum theory, and their evolution in the universe. As we examine this approach, it is possible to understand how they are in the universe (see ",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    return [a for a in c.values if isinstance(a, list) else [a, b]"
+    }
+  ]
+}

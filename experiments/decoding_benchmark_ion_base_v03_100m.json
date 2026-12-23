@@ -1,0 +1,239 @@
+{
+  "seed": 42,
+  "base_prompts": 12,
+  "hidden_eval_tasks": 42,
+  "regimes": [
+    {
+      "regime": "1_greedy",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 95.17,
+        "mean_rep_4gram": 0.6982,
+        "mean_distinct_2": 0.2531,
+        "output_diversity_unique_ratio": 0.3333,
+        "latency_ms_per_prompt": 97.29,
+        "base_code_syntax_valid_rate": 0.25
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.6,
+        "mean_rep_4gram": 0.0168,
+        "mean_distinct_2": 0.9398,
+        "syntax_valid_rate": 0.8571,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 20,
+          "syntax": 6,
+          "runtime": 15,
+          "passed": 1
+        },
+        "latency_ms_per_task": 45.01
+      },
+      "sample_prose": " the evolution of the universe. The theory of the universe is based on the theory of the universe. The theory of the universe is based on the theory of the univ",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if not isinstance(a, list):\n        raise TypeError(\"list must be a list\")\n\nif not"
+    },
+    {
+      "regime": "2_temp_0.7",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 89.33,
+        "mean_rep_4gram": 0.1971,
+        "mean_distinct_2": 0.6882,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 101.57,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.74,
+        "mean_rep_4gram": 0.0253,
+        "mean_distinct_2": 0.921,
+        "syntax_valid_rate": 0.8571,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "runtime": 19,
+          "syntax": 6,
+          "passed": 1
+        },
+        "latency_ms_per_task": 47.02
+      },
+      "sample_prose": " the interactions of the energy of the electron of the electron and the electron. However, it has been found that the electron is more likely to be an “modulo”.",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(a) < len(b):\n        return [a[0]]\n    elif len(a) > len(b):\n        return"
+    },
+    {
+      "regime": "3_temp_0.8_top_p_0.9",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 91.0,
+        "mean_rep_4gram": 0.2061,
+        "mean_distinct_2": 0.6805,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 108.49,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 24.95,
+        "mean_rep_4gram": 0.0183,
+        "mean_distinct_2": 0.9241,
+        "syntax_valid_rate": 0.8333,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 17,
+          "runtime": 17,
+          "syntax": 7,
+          "passed": 1
+        },
+        "latency_ms_per_task": 51.34
+      },
+      "sample_prose": " the interactions of the energy of the electron of the electron and the electron in the magnetic field. The Earth is characterized by the wave-beating system (M",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(a) < len(b):\n        return [a[0]]\n    elif len(a) > len(b):\n        return"
+    },
+    {
+      "regime": "4_temp_0.7_top_k_50",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.75,
+        "mean_rep_4gram": 0.2508,
+        "mean_distinct_2": 0.6135,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 111.51,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.74,
+        "mean_rep_4gram": 0.0253,
+        "mean_distinct_2": 0.921,
+        "syntax_valid_rate": 0.8571,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "runtime": 19,
+          "syntax": 6,
+          "passed": 1
+        },
+        "latency_ms_per_task": 49.91
+      },
+      "sample_prose": " the interactions of the energy of the electron of the electron and the electron. However, it has been found that the electron is more likely to be an “modulo”.",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(a) < len(b):\n        return [a[0]]\n    elif len(a) > len(b):\n        return"
+    },
+    {
+      "regime": "5_temp_0.7_top_p_0.9_rep_1.15",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 83.56,
+        "mean_rep_4gram": 0.0662,
+        "mean_distinct_2": 0.8621,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 129.14,
+        "base_code_syntax_valid_rate": 0.6667
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.17,
+        "mean_rep_4gram": 0.016,
+        "mean_distinct_2": 0.9476,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 19,
+          "runtime": 18,
+          "syntax": 5
+        },
+        "latency_ms_per_task": 63.92
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a given state.\n\nTheorists use the diffusion factor of energy, which are used to compute an “linear”",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(b) <= 1:\n        raise ValueError(\"List must be a list of integers\")\n\n# rem"
+    },
+    {
+      "regime": "6_combined_sampling_rep_controls",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 4,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 88.86,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9018,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 133.99,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 26.6,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9617,
+        "syntax_valid_rate": 0.7857,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "runtime": 17,
+          "syntax": 9
+        },
+        "latency_ms_per_task": 64.71
+      },
+      "sample_prose": " the way in which the universe's body \"is more or lesser than the other.\" In addition, it has been suggested that a \"purpose\" theory had its ability to predict ",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(b) <= 1:\n        raise ValueError(\"List must be a list of integers\")\n\n# rem"
+    }
+  ]
+}

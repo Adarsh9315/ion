@@ -39,3 +39,19 @@ Models evaluated (inference-only, zero training modifications):
    - **Prose / general text**: `temperature=0.7, top_p=0.9, repetition_penalty=1.15` (`3.5%` rep, `0.91` distinct-2).
    - **Executable code generation**: `temperature=0.7–0.8, top_p=0.9, repetition_penalty=1.0, no_repeat_ngram_size=0` (`78.57%` syntax validity).
 4. **Why executable Pass@1 stays `0.0` on unseen `hidden_eval` regardless of decoding**: Inference tuning cannot supply algorithmic reasoning or unseen API/instruction grounding absent from pretraining — motivating **Task 3–5** (`v0.3` corpus + `100M–500M` training + `ION Evolve v3`).
+
+---
+
+## 4. `ION Base v0.3` (`100M` Control) Decoding Benchmark Comparison
+Raw benchmark output: [decoding_benchmark_ion_base_v03_100m.json](file:///D:/code/llms/ion/experiments/decoding_benchmark_ion_base_v03_100m.json).
+
+| Regime | `v0.3 Base` 4-Gram Rep ↓ | `v0.3 Base` Distinct-2 ↑ | `v0.3 Base` Code Syntax | `v0.3 Warmup` Hidden Syntax (`42`) | `v0.3 Warmup` Hidden Exec Pass@1 |
+|---|---:|---:|---:|---:|---:|
+| `1_greedy` | `0.6982` | `0.2531` | `0.2500` | `0.8571` | **`0.0238` (`1/42`)** |
+| `2_temp_0.7` | `0.1971` | `0.6882` | `0.3333` | `0.8571` | **`0.0238` (`1/42`)** |
+| `3_temp_0.8_top_p_0.9` | `0.2061` | `0.6805` | `0.4167` | `0.8333` | **`0.0238` (`1/42`)** |
+| `4_temp_0.7_top_k_50` | `0.2508` | `0.6135` | `0.3333` | `0.8571` | **`0.0238` (`1/42`)** |
+| `5_temp_0.7_top_p_0.9_rep_1.15` | `0.0662` | `0.8621` | **`0.6667`** | **`0.8810`** | `0.0000` (`0/42`) |
+| `6_combined_sampling_rep_controls` | **`0.0000`** | **`0.9018`** | `0.5000` | `0.7857` | `0.0000` (`0/42`) |
+
+- Hidden-eval syntax validity improved across all `6` regimes from `v0.2` (`0.5476–0.7857`) to **`v0.3-100m` (`0.7857–0.8810`)**, while `1_greedy`..`4_top_k_50` achieved **`0.0238` (`1/42`)** unseen pass rate (`0.0000` on `v0.2`) and repetition controls again traded off executable code exactness when over-applied (`rep_1.15` dropped exec pass to `0.0`).

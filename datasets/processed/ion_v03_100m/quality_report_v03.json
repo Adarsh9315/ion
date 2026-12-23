@@ -1,0 +1,203 @@
+{
+  "provenance": {
+    "pipeline_version": "v0.2",
+    "seed": 42,
+    "raw_documents_input": 123608,
+    "rejected_disallowed_license": 0,
+    "quality_filter_rejections": {
+      "repetitive_lines": 1163,
+      "low_text_ratio": 19,
+      "too_few_words": 433
+    },
+    "deduplication": {
+      "exact_duplicates_removed": 379,
+      "near_duplicates_removed": 2339
+    },
+    "train_chunks_before_balance": 213839,
+    "split_chunk_counts": {
+      "train": 213839,
+      "val": 7346,
+      "test": 6620
+    },
+    "split_source_group_counts": {
+      "train": 43583,
+      "val": 1390,
+      "test": 1393
+    },
+    "source_group_overlap_train_val": 0,
+    "source_group_overlap_train_test": 0,
+    "source_group_overlap_val_test": 0,
+    "token_counts": {},
+    "dtype": null,
+    "vocab_size": null,
+    "domains_by_split": {
+      "train": {
+        "data_structures": 5,
+        "code_repair": 50563,
+        "code_transformations": 1,
+        "algorithms": 1,
+        "programming": 63462,
+        "general": 17388,
+        "math": 22292,
+        "science": 23620,
+        "reasoning": 23119,
+        "multilingual": 13388
+      },
+      "val": {
+        "data_structures": 1,
+        "algorithms": 1,
+        "programming": 1412,
+        "code_repair": 1590,
+        "general": 557,
+        "math": 1845,
+        "science": 908,
+        "reasoning": 662,
+        "multilingual": 370
+      },
+      "test": {
+        "data_structures": 1,
+        "programming": 1655,
+        "code_repair": 1546,
+        "general": 580,
+        "math": 841,
+        "science": 830,
+        "reasoning": 752,
+        "multilingual": 415
+      }
+    },
+    "languages_by_split": {
+      "train": {
+        "code": 83892,
+        "en": 116714,
+        "es": 4153,
+        "hi": 1,
+        "unknown": 3,
+        "fr": 4142,
+        "ja": 1043,
+        "de": 3887,
+        "ar": 1,
+        "ru": 3
+      },
+      "val": {
+        "code": 2088,
+        "en": 4891,
+        "fr": 82,
+        "es": 83,
+        "de": 166,
+        "ja": 36
+      },
+      "test": {
+        "code": 2261,
+        "en": 3945,
+        "fr": 97,
+        "es": 139,
+        "de": 126,
+        "ja": 52
+      }
+    },
+    "licenses": {
+      "MIT": 11,
+      "Apache-2.0": 118402,
+      "ODC-BY": 69861,
+      "CC-BY-SA-4.0": 39531
+    },
+    "sanitized_hidden_eval": {
+      "prompt_match": 0,
+      "solution_match": 0,
+      "homonym_def_match": 30
+    }
+  },
+  "split_quality_details": {
+    "train": {
+      "chunks": 213839,
+      "languages": {
+        "python": 65823,
+        "code": 17421,
+        "cpp": 1337,
+        "c": 553,
+        "rust": 255,
+        "en": 115217,
+        "es": 4153,
+        "hi": 1,
+        "unknown": 3,
+        "fr": 4142,
+        "ja": 1043,
+        "de": 3887,
+        "ar": 1,
+        "ru": 3
+      },
+      "domains": {
+        "data_structures": 5,
+        "code_repair": 50563,
+        "code_transformations": 1,
+        "algorithms": 1,
+        "programming": 63462,
+        "general": 17388,
+        "math": 22292,
+        "science": 23620,
+        "reasoning": 23119,
+        "multilingual": 13388
+      },
+      "char_len_min": 80,
+      "char_len_median": 1558,
+      "char_len_max": 40000
+    },
+    "val": {
+      "chunks": 7346,
+      "languages": {
+        "python": 1624,
+        "code": 435,
+        "c": 14,
+        "en": 4855,
+        "cpp": 35,
+        "rust": 16,
+        "fr": 82,
+        "es": 83,
+        "de": 166,
+        "ja": 36
+      },
+      "domains": {
+        "data_structures": 1,
+        "algorithms": 1,
+        "programming": 1412,
+        "code_repair": 1590,
+        "general": 557,
+        "math": 1845,
+        "science": 908,
+        "reasoning": 662,
+        "multilingual": 370
+      },
+      "char_len_min": 88,
+      "char_len_median": 1633,
+      "char_len_max": 40000
+    },
+    "test": {
+      "chunks": 6620,
+      "languages": {
+        "python": 2058,
+        "code": 188,
+        "en": 3895,
+        "c": 25,
+        "cpp": 38,
+        "rust": 2,
+        "fr": 97,
+        "es": 139,
+        "de": 126,
+        "ja": 52
+      },
+      "domains": {
+        "data_structures": 1,
+        "programming": 1655,
+        "code_repair": 1546,
+        "general": 580,
+        "math": 841,
+        "science": 830,
+        "reasoning": 752,
+        "multilingual": 415
+      },
+      "char_len_min": 112,
+      "char_len_median": 1523,
+      "char_len_max": 40000
+    }
+  }
+}

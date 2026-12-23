@@ -1,0 +1,70 @@
+{
+  "model_config": {
+    "name": "ion-ablation-learned-pos",
+    "vocab_size": 16000,
+    "context_length": 512,
+    "d_model": 512,
+    "n_layers": 6,
+    "n_heads": 8,
+    "n_kv_heads": 8,
+    "d_ff": 1664,
+    "rope_theta": 10000.0,
+    "rms_norm_eps": 1e-06,
+    "dropout": 0.0,
+    "bias": false,
+    "tie_word_embeddings": true,
+    "init_std": 0.02,
+    "pos_encoding": "learned",
+    "norm_type": "rmsnorm",
+    "ffn_type": "swiglu"
+  },
+  "parameter_counts": {
+    "total_parameters": 30087680,
+    "trainable_parameters": 30087680,
+    "non_embedding_parameters": 21895680,
+    "embedding_parameters": 8192000,
+    "lm_head_parameters": 0,
+    "transformer_blocks_parameters": 21633024,
+    "final_norm_parameters": 512,
+    "tied_embeddings": true
+  },
+  "train_config": {
+    "seed": 42,
+    "micro_batch_size": 8,
+    "gradient_accumulation_steps": 4,
+    "max_steps": 1000,
+    "learning_rate": 0.0006,
+    "min_learning_rate": 6e-05,
+    "warmup_steps": 100,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "mixed_precision": "auto",
+    "eval_interval": 250,
+    "eval_steps": 40,
+    "log_interval": 100,
+    "save_interval": 500,
+    "early_stopping_patience": null,
+    "max_vram_gb": 7.5,
+    "max_temp_c": 86
+  },
+  "token_accounting": {
+    "unique_corpus_train_tokens": 102454605,
+    "unique_corpus_val_tokens": 3540713,
+    "tokens_per_step": 16384,
+    "total_exposed_tokens": 16384000,
+    "effective_epochs": 0.16
+  },
+  "summary": {
+    "start_step": 0,
+    "end_step": 1000,
+    "stopped_early": false,
+    "final_train_loss": 4.23483544588089,
+    "final_val_loss": 4.513585823774338,
+    "best_val_loss": 4.513585823774338,
+    "elapsed_sec": 270.98,
+    "peak_vram_mb": 2047.0,
+    "gpu_temp_c": 84
+  }
+}

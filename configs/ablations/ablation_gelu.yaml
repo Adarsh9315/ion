@@ -1,0 +1,30 @@
+# Ablation 3: Parameter-Matched GELU MLP instead of SwiGLU (d_ff=2496 -> 29,825,536 params)
+model:
+  name: "ion-ablation-gelu"
+  vocab_size: 16000
+  context_length: 512
+  d_model: 512
+  n_layers: 6
+  n_heads: 8
+  n_kv_heads: 8
+  d_ff: 2496
+  pos_encoding: "rope"
+  norm_type: "rmsnorm"
+  ffn_type: "gelu"
+  tie_word_embeddings: true
+training:
+  seed: 42
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4
+  max_steps: 1000
+  learning_rate: 6.0e-4
+  min_learning_rate: 6.0e-5
+  warmup_steps: 100
+  weight_decay: 0.1
+  grad_clip: 1.0
+  eval_interval: 250
+  eval_steps: 40
+  log_interval: 100
+  save_interval: 500
+  max_vram_gb: 7.5
+  max_temp_c: 86

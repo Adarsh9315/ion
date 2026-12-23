@@ -26,6 +26,9 @@ class IONConfig:
     bias: bool = False
     tie_word_embeddings: bool = True
     init_std: float = 0.02
+    pos_encoding: str = "rope"   # "rope" | "learned" | "none"
+    norm_type: str = "rmsnorm"   # "rmsnorm" | "layernorm"
+    ffn_type: str = "swiglu"     # "swiglu" | "gelu"
 
     def __post_init__(self) -> None:
         if self.d_model % self.n_heads != 0:
@@ -36,6 +39,12 @@ class IONConfig:
             raise ValueError("head_dim must be even for RoPE")
         if self.vocab_size <= 0 or self.context_length <= 0 or self.n_layers <= 0:
             raise ValueError("vocab_size, context_length, and n_layers must be positive")
+        if self.pos_encoding not in ("rope", "learned", "none"):
+            raise ValueError(f"Unsupported pos_encoding: {self.pos_encoding}")
+        if self.norm_type not in ("rmsnorm", "layernorm"):
+            raise ValueError(f"Unsupported norm_type: {self.norm_type}")
+        if self.ffn_type not in ("swiglu", "gelu"):
+            raise ValueError(f"Unsupported ffn_type: {self.ffn_type}")
 
     @property
     def head_dim(self) -> int:

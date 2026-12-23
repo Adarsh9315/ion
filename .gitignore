@@ -16,5 +16,5 @@ datasets/processed/**/*.bin
 datasets/processed/**/*.npy
 datasets/processed/**/*.jsonl
 datasets/evolve_pilot/
-datasets/evolve_exp01/rollouts.jsonl
+datasets/evolve_*/rollouts.jsonl
 .DS_Store

@@ -84,6 +84,12 @@ def apply_rope(
     return rotated.to(x.dtype)
 
 
+def make_norm(config: IONConfig) -> nn.Module:
+    if config.norm_type == "layernorm":
+        return nn.LayerNorm(config.d_model, eps=config.rms_norm_eps, bias=config.bias)
+    return RMSNorm(config.d_model, eps=config.rms_norm_eps)
+
+
 class CausalSelfAttention(nn.Module):
     """Causal multi-head self-attention with RoPE, optional GQA, and optional KV cache."""
 
@@ -94,6 +100,7 @@ class CausalSelfAttention(nn.Module):
         self.head_dim = config.head_dim
         self.n_rep = self.n_heads // self.n_kv_heads
         self.dropout = config.dropout
+        self.use_rope = config.pos_encoding == "rope"
 
         self.q_proj = nn.Linear(config.d_model, self.n_heads * self.head_dim, bias=config.bias)
         self.k_proj = nn.Linear(config.d_model, self.n_kv_heads * self.head_dim, bias=config.bias)
@@ -117,8 +124,9 @@ class CausalSelfAttention(nn.Module):
         k = self.k_proj(x).view(batch_size, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
         v = self.v_proj(x).view(batch_size, seq_len, self.n_kv_heads, self.head_dim).transpose(1, 2)
 
-        q = apply_rope(q, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
-        k = apply_rope(k, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
+        if self.use_rope:
+            q = apply_rope(q, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
+            k = apply_rope(k, cos, sin, pos_offset=pos_offset, position_ids=position_ids)
 
         if past_kv is not None:
             k = torch.cat([past_kv[0], k], dim=2)
@@ -172,15 +180,28 @@ class SwiGLU(nn.Module):
         return self.dropout(self.w_down(F.silu(self.w_gate(x)) * self.w_up(x)))
 
 
-class TransformerBlock(nn.Module):
-    """Pre-norm decoder Transformer block with causal attention and SwiGLU FFN."""
+class GELUFFN(nn.Module):
+    """Standard 2-projection GELU feed-forward network for SwiGLU ablations."""
 
     def __init__(self, config: IONConfig) -> None:
         super().__init__()
-        self.attn_norm = RMSNorm(config.d_model, eps=config.rms_norm_eps)
+        self.w_up = nn.Linear(config.d_model, config.d_ff, bias=config.bias)
+        self.w_down = nn.Linear(config.d_ff, config.d_model, bias=config.bias)
+        self.dropout = nn.Dropout(config.dropout) if config.dropout > 0 else nn.Identity()
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.dropout(self.w_down(F.gelu(self.w_up(x))))
+
+
+class TransformerBlock(nn.Module):
+    """Pre-norm decoder Transformer block with causal attention and SwiGLU/GELU FFN."""
+
+    def __init__(self, config: IONConfig) -> None:
+        super().__init__()
+        self.attn_norm = make_norm(config)
         self.attn = CausalSelfAttention(config)
-        self.ffn_norm = RMSNorm(config.d_model, eps=config.rms_norm_eps)
-        self.ffn = SwiGLU(config)
+        self.ffn_norm = make_norm(config)
+        self.ffn = SwiGLU(config) if config.ffn_type == "swiglu" else GELUFFN(config)
 
     def forward(
         self,
@@ -218,9 +239,14 @@ class IONModel(nn.Module):
         self.config = config
 
         self.tok_embeddings = nn.Embedding(config.vocab_size, config.d_model)
+        self.pos_embeddings = (
+            nn.Embedding(config.context_length, config.d_model)
+            if config.pos_encoding == "learned"
+            else None
+        )
         self.drop = nn.Dropout(config.dropout) if config.dropout > 0 else nn.Identity()
         self.layers = nn.ModuleList([TransformerBlock(config) for _ in range(config.n_layers)])
-        self.final_norm = RMSNorm(config.d_model, eps=config.rms_norm_eps)
+        self.final_norm = make_norm(config)
         self.lm_head = nn.Linear(config.d_model, config.vocab_size, bias=False)
 
         if config.tie_word_embeddings:
@@ -274,7 +300,11 @@ class IONModel(nn.Module):
                 f"Sequence length {seq_len} exceeds model context_length {self.config.context_length}"
             )
 
-        x = self.drop(self.tok_embeddings(input_ids))
+        x = self.tok_embeddings(input_ids)
+        if self.pos_embeddings is not None:
+            pos = torch.arange(seq_len, device=input_ids.device).unsqueeze(0)
+            x = x + self.pos_embeddings(pos)
+        x = self.drop(x)
         cos = self.rope_cos
         sin = self.rope_sin
 
@@ -309,7 +339,14 @@ class IONModel(nn.Module):
                 f"Total cached sequence length {pos_offset + seq_len} exceeds context_length {self.config.context_length}"
             )
 
-        x = self.drop(self.tok_embeddings(input_ids))
+        x = self.tok_embeddings(input_ids)
+        if self.pos_embeddings is not None:
+            if position_ids is not None:
+                x = x + self.pos_embeddings(position_ids)
+            else:
+                pos = torch.arange(pos_offset, pos_offset + seq_len, device=input_ids.device).unsqueeze(0)
+                x = x + self.pos_embeddings(pos)
+        x = self.drop(x)
         cos = self.rope_cos
         sin = self.rope_sin
         new_caches: list[tuple[torch.Tensor, torch.Tensor]] = []

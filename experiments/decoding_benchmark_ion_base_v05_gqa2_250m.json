@@ -1,0 +1,240 @@
+{
+  "seed": 42,
+  "base_prompts": 12,
+  "hidden_eval_tasks": 42,
+  "regimes": [
+    {
+      "regime": "1_greedy",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 95.0,
+        "mean_rep_4gram": 0.6021,
+        "mean_distinct_2": 0.3303,
+        "output_diversity_unique_ratio": 0.3333,
+        "latency_ms_per_prompt": 106.03,
+        "base_code_syntax_valid_rate": 0.75
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 24.45,
+        "mean_rep_4gram": 0.0232,
+        "mean_distinct_2": 0.9253,
+        "syntax_valid_rate": 0.9762,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 21,
+          "runtime": 19,
+          "syntax": 1,
+          "passed": 1
+        },
+        "latency_ms_per_task": 52.53
+      },
+      "sample_prose": " the physics of matter. The physics of matter is the study of matter, and the physics of matter is the study of matter. The physics of matter is the study of ma",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if isinstance(a, list):\n        a = [a]\n    else:\n        a = [a]\n    b = [a]\n    "
+    },
+    {
+      "regime": "2_temp_0.7",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 93.61,
+        "mean_rep_4gram": 0.2645,
+        "mean_distinct_2": 0.633,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 108.73,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.57,
+        "mean_rep_4gram": 0.032,
+        "mean_distinct_2": 0.9167,
+        "syntax_valid_rate": 0.9048,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "runtime": 21,
+          "syntax": 4,
+          "passed": 1
+        },
+        "latency_ms_per_task": 69.74
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a single cell. Thermodynamics is a branch of physics that studies the interactions between the cell",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if a is None:\n        a.b = b\n    else:\n        a.a = b\n        b.b = b\n        c."
+    },
+    {
+      "regime": "3_temp_0.8_top_p_0.9",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.89,
+        "mean_rep_4gram": 0.1993,
+        "mean_distinct_2": 0.6924,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 115.89,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 24.31,
+        "mean_rep_4gram": 0.0297,
+        "mean_distinct_2": 0.9273,
+        "syntax_valid_rate": 0.8571,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 20,
+          "runtime": 15,
+          "syntax": 6,
+          "passed": 1
+        },
+        "latency_ms_per_task": 53.67
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a regulated environment. Thermodynamics has been known as the \"impedance\" (as a special task).\n\nHis",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if a is None:\n        a = []\n    b = []\n    a = []\n    b = []\n    \n    for i in ra"
+    },
+    {
+      "regime": "4_temp_0.7_top_k_50",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 92.47,
+        "mean_rep_4gram": 0.281,
+        "mean_distinct_2": 0.608,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 99.06,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.33,
+        "mean_rep_4gram": 0.0323,
+        "mean_distinct_2": 0.9185,
+        "syntax_valid_rate": 0.9048,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "runtime": 21,
+          "syntax": 4,
+          "passed": 1
+        },
+        "latency_ms_per_task": 56.11
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a single cell. Thermodynamics is a branch of physics that studies the interactions between the cell",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if a is None:\n        a.b = b\n    else:\n        a.a = b\n        b.b = b\n        c."
+    },
+    {
+      "regime": "5_temp_0.7_top_p_0.9_rep_1.15",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 88.08,
+        "mean_rep_4gram": 0.0513,
+        "mean_distinct_2": 0.8631,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 124.48,
+        "base_code_syntax_valid_rate": 0.5
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 26.26,
+        "mean_rep_4gram": 0.0386,
+        "mean_distinct_2": 0.9237,
+        "syntax_valid_rate": 0.8095,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 18,
+          "syntax": 8,
+          "runtime": 15,
+          "passed": 1
+        },
+        "latency_ms_per_task": 80.87
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a single cell. Thermodynamics is a branch of physics that deals with their development, production,",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if a is None:\n        return a\n\nresult = []\n    while b is not None and b is not N"
+    },
+    {
+      "regime": "6_combined_sampling_rep_controls",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 4,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 87.36,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.8858,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 135.14,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 25.26,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9437,
+        "syntax_valid_rate": 0.6667,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 12,
+          "syntax": 14,
+          "runtime": 16
+        },
+        "latency_ms_per_task": 77.54
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a single cell. Thermodynamically, a group of microorganisms are called the \"differentiating behavio",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if a is None:\n        return a\n\nresult = []\n    while b is not None and b is not a"
+    }
+  ]
+}

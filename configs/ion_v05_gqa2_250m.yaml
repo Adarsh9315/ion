@@ -1,0 +1,42 @@
+# ION Base v0.5 — Controlled 250M-Token GQA-2 Experiment (Single Variable: n_kv_heads=2 vs 8)
+model:
+  name: "ion-30m-v0.5-gqa2-250m"
+  vocab_size: 16000
+  context_length: 512
+  d_model: 512
+  n_layers: 6
+  n_heads: 8
+  n_kv_heads: 2
+  d_ff: 1664
+  rope_theta: 10000.0
+  rms_norm_eps: 1.0e-6
+  dropout: 0.0
+  bias: false
+  tie_word_embeddings: true
+  init_std: 0.02
+  pos_encoding: "rope"
+  norm_type: "rmsnorm"
+  ffn_type: "swiglu"
+
+training:
+  seed: 42
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4   # 32 * 512 = 16,384 tokens / step
+  max_steps: 15259                 # 15,259 * 16,384 = 250,003,456 token updates (~2.44 epochs)
+  learning_rate: 6.0e-4
+  min_learning_rate: 6.0e-5
+  warmup_steps: 200
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  mixed_precision: "auto"          # BF16 on RTX 3070
+  eval_interval: 500
+  eval_steps: 40
+  log_interval: 100
+  save_interval: 1000
+  early_stopping_patience: null
+  max_vram_gb: 7.5
+  max_temp_c: 86
+  # Token-matched (25M,50M,100M,150M,200M,250M) + FLOP-matched checkpoints vs MHA-8 (1644,3287,6575,9861,13148,14541)
+  milestone_steps: [1526, 1644, 3052, 3287, 6104, 6575, 9155, 9861, 12207, 13148, 14541, 15259]

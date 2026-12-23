@@ -1,0 +1,4231 @@
+{
+  "tag": "ion_base_v04_250m",
+  "target_checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\best.pt",
+  "best_evaluation": {
+    "label": "v0.4_best",
+    "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\best.pt",
+    "step": 13500,
+    "exposed_tokens": 221184000,
+    "exposed_millions": 221.18,
+    "strided_split": {
+      "train": {
+        "loss": 2.4893,
+        "ppl": 12.05
+      },
+      "val": {
+        "loss": 2.8927,
+        "ppl": 18.04
+      },
+      "test": {
+        "loss": 2.7575,
+        "ppl": 15.76
+      },
+      "generalization_gap_test_minus_train": 0.2682
+    },
+    "prefix_split_eval_v03_compat": {
+      "val": {
+        "loss": 1.9894,
+        "ppl": 7.31
+      },
+      "test": {
+        "loss": 1.8699,
+        "ppl": 6.49
+      }
+    },
+    "domain_and_language_test": {
+      "by_domain": {
+        "code_repair": {
+          "chunks": 80,
+          "tokens": 28621,
+          "loss": 1.0344,
+          "ppl": 2.81
+        },
+        "data_structures": {
+          "chunks": 1,
+          "tokens": 374,
+          "loss": 1.893,
+          "ppl": 6.64
+        },
+        "general": {
+          "chunks": 80,
+          "tokens": 34350,
+          "loss": 3.7159,
+          "ppl": 41.1
+        },
+        "math": {
+          "chunks": 80,
+          "tokens": 34629,
+          "loss": 3.4194,
+          "ppl": 30.55
+        },
+        "multilingual": {
+          "chunks": 80,
+          "tokens": 38382,
+          "loss": 3.2469,
+          "ppl": 25.71
+        },
+        "programming": {
+          "chunks": 80,
+          "tokens": 15267,
+          "loss": 2.0709,
+          "ppl": 7.93
+        },
+        "reasoning": {
+          "chunks": 80,
+          "tokens": 26539,
+          "loss": 3.2753,
+          "ppl": 26.45
+        },
+        "science": {
+          "chunks": 80,
+          "tokens": 33588,
+          "loss": 3.4659,
+          "ppl": 32.0
+        }
+      },
+      "by_language": {
+        "code": {
+          "chunks": 80,
+          "tokens": 15521,
+          "loss": 2.0692,
+          "ppl": 7.92
+        },
+        "de": {
+          "chunks": 80,
+          "tokens": 38455,
+          "loss": 3.4425,
+          "ppl": 31.26
+        },
+        "en": {
+          "chunks": 80,
+          "tokens": 26807,
+          "loss": 1.2311,
+          "ppl": 3.42
+        },
+        "es": {
+          "chunks": 80,
+          "tokens": 38519,
+          "loss": 3.2189,
+          "ppl": 25.0
+        },
+        "fr": {
+          "chunks": 80,
+          "tokens": 37570,
+          "loss": 3.2468,
+          "ppl": 25.71
+        },
+        "ja": {
+          "chunks": 52,
+          "tokens": 26342,
+          "loss": 3.2593,
+          "ppl": 26.03
+        }
+      }
+    }
+  },
+  "scaling_milestones": [
+    {
+      "label": "v0.3_100m_control",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v03_100m\\seed42\\best.pt",
+      "step": 6104,
+      "exposed_tokens": 100007936,
+      "exposed_millions": 100.01,
+      "strided_split": {
+        "train": {
+          "loss": 2.7183,
+          "ppl": 15.15
+        },
+        "val": {
+          "loss": 3.0639,
+          "ppl": 21.41
+        },
+        "test": {
+          "loss": 2.9302,
+          "ppl": 18.73
+        },
+        "generalization_gap_test_minus_train": 0.2119
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.1011,
+          "ppl": 8.18
+        },
+        "test": {
+          "loss": 1.9924,
+          "ppl": 7.33
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.1752,
+            "ppl": 3.24
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 2.0,
+            "ppl": 7.39
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 3.9118,
+            "ppl": 49.99
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.5546,
+            "ppl": 34.97
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.469,
+            "ppl": 32.1
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.2113,
+            "ppl": 9.13
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.54,
+            "ppl": 34.47
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 3.6824,
+            "ppl": 39.74
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.2083,
+            "ppl": 9.1
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 3.6902,
+            "ppl": 40.05
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.3812,
+            "ppl": 3.98
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.4264,
+            "ppl": 30.76
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.4655,
+            "ppl": 31.99
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.4151,
+            "ppl": 30.42
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_01526",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_01526.pt",
+      "step": 1526,
+      "exposed_tokens": 25001984,
+      "exposed_millions": 25.0,
+      "strided_split": {
+        "train": {
+          "loss": 3.3762,
+          "ppl": 29.26
+        },
+        "val": {
+          "loss": 3.643,
+          "ppl": 38.21
+        },
+        "test": {
+          "loss": 3.5107,
+          "ppl": 33.47
+        },
+        "generalization_gap_test_minus_train": 0.1345
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.565,
+          "ppl": 13.0
+        },
+        "test": {
+          "loss": 2.4864,
+          "ppl": 12.02
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.6808,
+            "ppl": 5.37
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 2.4813,
+            "ppl": 11.96
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 4.5162,
+            "ppl": 91.48
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 4.0419,
+            "ppl": 56.93
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 4.2371,
+            "ppl": 69.21
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.6786,
+            "ppl": 14.56
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 4.3269,
+            "ppl": 75.71
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 4.3278,
+            "ppl": 75.78
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.6761,
+            "ppl": 14.53
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 4.4793,
+            "ppl": 88.17
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.9408,
+            "ppl": 6.96
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 4.1871,
+            "ppl": 65.83
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 4.2343,
+            "ppl": 69.02
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 4.1613,
+            "ppl": 64.15
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_03052",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_03052.pt",
+      "step": 3052,
+      "exposed_tokens": 50003968,
+      "exposed_millions": 50.0,
+      "strided_split": {
+        "train": {
+          "loss": 3.048,
+          "ppl": 21.07
+        },
+        "val": {
+          "loss": 3.3496,
+          "ppl": 28.49
+        },
+        "test": {
+          "loss": 3.2155,
+          "ppl": 24.92
+        },
+        "generalization_gap_test_minus_train": 0.1675
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.3194,
+          "ppl": 10.17
+        },
+        "test": {
+          "loss": 2.1988,
+          "ppl": 9.01
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.4278,
+            "ppl": 4.17
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 2.2567,
+            "ppl": 9.55
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 4.2186,
+            "ppl": 67.94
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.7989,
+            "ppl": 44.65
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.8337,
+            "ppl": 46.23
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.4653,
+            "ppl": 11.77
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.93,
+            "ppl": 50.91
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 4.0167,
+            "ppl": 55.52
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.4618,
+            "ppl": 11.73
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 4.1443,
+            "ppl": 63.07
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.6609,
+            "ppl": 5.26
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.8463,
+            "ppl": 46.82
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.83,
+            "ppl": 46.06
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.7118,
+            "ppl": 40.93
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_06104",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_06104.pt",
+      "step": 6104,
+      "exposed_tokens": 100007936,
+      "exposed_millions": 100.01,
+      "strided_split": {
+        "train": {
+          "loss": 2.7853,
+          "ppl": 16.2
+        },
+        "val": {
+          "loss": 3.1329,
+          "ppl": 22.94
+        },
+        "test": {
+          "loss": 2.9965,
+          "ppl": 20.01
+        },
+        "generalization_gap_test_minus_train": 0.2112
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.1575,
+          "ppl": 8.65
+        },
+        "test": {
+          "loss": 2.0546,
+          "ppl": 7.8
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.2325,
+            "ppl": 3.43
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 1.9572,
+            "ppl": 7.08
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 3.9817,
+            "ppl": 53.61
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.6248,
+            "ppl": 37.52
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.5605,
+            "ppl": 35.18
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.2779,
+            "ppl": 9.76
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.5911,
+            "ppl": 36.28
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 3.7276,
+            "ppl": 41.58
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.2727,
+            "ppl": 9.71
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 3.7885,
+            "ppl": 44.19
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.4429,
+            "ppl": 4.23
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.5189,
+            "ppl": 33.75
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.5584,
+            "ppl": 35.11
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.5308,
+            "ppl": 34.15
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_09155",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_09155.pt",
+      "step": 9155,
+      "exposed_tokens": 149995520,
+      "exposed_millions": 150.0,
+      "strided_split": {
+        "train": {
+          "loss": 2.628,
+          "ppl": 13.85
+        },
+        "val": {
+          "loss": 3.0017,
+          "ppl": 20.12
+        },
+        "test": {
+          "loss": 2.8673,
+          "ppl": 17.59
+        },
+        "generalization_gap_test_minus_train": 0.2393
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.0626,
+          "ppl": 7.87
+        },
+        "test": {
+          "loss": 1.9376,
+          "ppl": 6.94
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.1144,
+            "ppl": 3.05
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 1.9358,
+            "ppl": 6.93
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 3.8401,
+            "ppl": 46.53
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.5204,
+            "ppl": 33.8
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.3953,
+            "ppl": 29.82
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.1703,
+            "ppl": 8.76
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.4321,
+            "ppl": 30.94
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 3.5752,
+            "ppl": 35.7
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.1673,
+            "ppl": 8.73
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 3.5915,
+            "ppl": 36.29
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.3268,
+            "ppl": 3.77
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.3617,
+            "ppl": 28.84
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.3945,
+            "ppl": 29.8
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.3935,
+            "ppl": 29.77
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_12207",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_12207.pt",
+      "step": 12207,
+      "exposed_tokens": 199999488,
+      "exposed_millions": 200.0,
+      "strided_split": {
+        "train": {
+          "loss": 2.5195,
+          "ppl": 12.42
+        },
+        "val": {
+          "loss": 2.915,
+          "ppl": 18.45
+        },
+        "test": {
+          "loss": 2.7808,
+          "ppl": 16.13
+        },
+        "generalization_gap_test_minus_train": 0.2613
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 2.0061,
+          "ppl": 7.43
+        },
+        "test": {
+          "loss": 1.8891,
+          "ppl": 6.61
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.0583,
+            "ppl": 2.88
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 1.9037,
+            "ppl": 6.71
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 3.7346,
+            "ppl": 41.87
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.4341,
+            "ppl": 31.0
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.2752,
+            "ppl": 26.45
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.1024,
+            "ppl": 8.19
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.2988,
+            "ppl": 27.08
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 3.4874,
+            "ppl": 32.7
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.1005,
+            "ppl": 8.17
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 3.481,
+            "ppl": 32.49
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.2547,
+            "ppl": 3.51
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.2558,
+            "ppl": 25.94
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.2756,
+            "ppl": 26.46
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.2739,
+            "ppl": 26.41
+          }
+        }
+      }
+    },
+    {
+      "label": "v0.4_step_15259",
+      "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\milestones\\step_15259.pt",
+      "step": 15259,
+      "exposed_tokens": 250003456,
+      "exposed_millions": 250.0,
+      "strided_split": {
+        "train": {
+          "loss": 2.4608,
+          "ppl": 11.71
+        },
+        "val": {
+          "loss": 2.8777,
+          "ppl": 17.77
+        },
+        "test": {
+          "loss": 2.7433,
+          "ppl": 15.54
+        },
+        "generalization_gap_test_minus_train": 0.2825
+      },
+      "prefix_split_eval_v03_compat": {
+        "val": {
+          "loss": 1.9852,
+          "ppl": 7.28
+        },
+        "test": {
+          "loss": 1.8657,
+          "ppl": 6.46
+        }
+      },
+      "domain_and_language_test": {
+        "by_domain": {
+          "code_repair": {
+            "chunks": 80,
+            "tokens": 28621,
+            "loss": 1.0223,
+            "ppl": 2.78
+          },
+          "data_structures": {
+            "chunks": 1,
+            "tokens": 374,
+            "loss": 1.8503,
+            "ppl": 6.36
+          },
+          "general": {
+            "chunks": 80,
+            "tokens": 34350,
+            "loss": 3.6951,
+            "ppl": 40.25
+          },
+          "math": {
+            "chunks": 80,
+            "tokens": 34629,
+            "loss": 3.4085,
+            "ppl": 30.22
+          },
+          "multilingual": {
+            "chunks": 80,
+            "tokens": 38382,
+            "loss": 3.2217,
+            "ppl": 25.07
+          },
+          "programming": {
+            "chunks": 80,
+            "tokens": 15267,
+            "loss": 2.079,
+            "ppl": 8.0
+          },
+          "reasoning": {
+            "chunks": 80,
+            "tokens": 26539,
+            "loss": 3.2477,
+            "ppl": 25.73
+          },
+          "science": {
+            "chunks": 80,
+            "tokens": 33588,
+            "loss": 3.4436,
+            "ppl": 31.3
+          }
+        },
+        "by_language": {
+          "code": {
+            "chunks": 80,
+            "tokens": 15521,
+            "loss": 2.0762,
+            "ppl": 7.97
+          },
+          "de": {
+            "chunks": 80,
+            "tokens": 38455,
+            "loss": 3.4196,
+            "ppl": 30.56
+          },
+          "en": {
+            "chunks": 80,
+            "tokens": 26807,
+            "loss": 1.2172,
+            "ppl": 3.38
+          },
+          "es": {
+            "chunks": 80,
+            "tokens": 38519,
+            "loss": 3.1992,
+            "ppl": 24.51
+          },
+          "fr": {
+            "chunks": 80,
+            "tokens": 37570,
+            "loss": 3.2224,
+            "ppl": 25.09
+          },
+          "ja": {
+            "chunks": 52,
+            "tokens": 26342,
+            "loss": 3.2389,
+            "ppl": 25.51
+          }
+        }
+      }
+    }
+  ],
+  "generation_and_repetition": {
+    "mean_greedy_rep_4gram": 0.5082,
+    "mean_greedy_distinct_2": 0.4127,
+    "samples": [
+      {
+        "label": "text_science",
+        "prompt": "Thermodynamics is the branch of physics that studies",
+        "greedy": " the dynamics of the system of motion. The dynamics of the system of motion are described in terms of the motion of the system. The dynamics of the system of motion are described in terms of the motion of the system. The dynamics of the system of motion are described in terms of the motion of the system. The dynamics",
+        "sampled": " the behavior of the particles. It is a part of physics that involves the study of the particles, which is the result of the study of particles, as well as the different types of particles.\nThe study of the particles and the particles is presented in the paper as a result of the study of the particles and the",
+        "greedy_rep_4gram": 0.6393,
+        "greedy_distinct_2": 0.2698
+      },
+      {
+        "label": "text_math",
+        "prompt": "In linear algebra, the eigenvalues of a matrix satisfy",
+        "greedy": " the following conditions:\n- The eigenvalues of a matrix are denoted by the sum of the corresponding elements of the matrix.\n- The eigenvalues of a matrix are denoted by the sum of the corresponding elements of the matrix.\n- The eigenvalues of a matrix are denoted by the sum of the",
+        "sampled": " the following conditions:\n The following matrix can be computed as a matrix $\\{f(x)\\}$.\n The matrix $\\{f(x)\\}$ is a matrix of matrices with values that are of the form $\\{f(x)\\}$.",
+        "greedy_rep_4gram": 0.5738,
+        "greedy_distinct_2": 0.3968
+      },
+      {
+        "label": "text_general",
+        "prompt": "During the Industrial Revolution, technological advances",
+        "greedy": " continue to rise. In 1990, the first European-based industry was established in 1990, and the first European-based industry was established in 1990. The first European-based industry was established in 1990, and the second European-based industry was established in 1990. The",
+        "sampled": " have begun expanding their own systems to improve the quality and functionality of the system. In 2008, the company was able to generate \"national\" data from the International Institute of Technology (IMS) and the International Institute of Technology (IMS). As of 2007, the company",
+        "greedy_rep_4gram": 0.4918,
+        "greedy_distinct_2": 0.3968
+      },
+      {
+        "label": "text_french",
+        "prompt": "La physique moderne repose sur",
+        "greedy": " la physique de la physique. La physique de la physique est un équipage de la physique de la physique. La physique de la physique est un équipage de la physique de la physique. La physique de la physique est un équip",
+        "sampled": " les équipes de la nature et de la nature. Le niveau de la nature de l'activité est une adaptation à la nature de la nature. Les niveaux du niveau sont le texte de la nature et de la nature. Les niveaux du n",
+        "greedy_rep_4gram": 0.7049,
+        "greedy_distinct_2": 0.2222
+      },
+      {
+        "label": "code_python",
+        "prompt": "def binary_search(items: list[int], target: int) -> int:\n    \"\"\"Return index of target in sorted items, or -1.\"\"\"\n",
+        "greedy": "    if not isinstance(items, list):\n        raise TypeError(\"Input list must be a list\")\n    if not isinstance(items, list):\n        raise TypeError(\"Input list must be a list\")\n    if not isinstance(items, list):\n        raise TypeError",
+        "sampled": "    if not isinstance(min_val, int) or min_val < 0:\n        raise ValueError('min_val must be an integer.')\n    if not isinstance(min_val, int) or min_val > 0:\n        raise ValueError('min",
+        "greedy_rep_4gram": 0.5902,
+        "greedy_distinct_2": 0.3968
+      },
+      {
+        "label": "code_dict",
+        "prompt": "def count_frequencies(words: list[str]) -> dict[str, int]:\n    \"\"\"Count occurrences of each word.\"\"\"\n",
+        "greedy": "    count = 0\n    for word in words:\n        if word.lower() in ['a', 'e', 'i', 'o', 'u']:\n            count += 1\n    return count\n\n# Example",
+        "sampled": "    counts = {}\n    for word in words:\n        if word not in counts:\n            counts[word] += 1\n        else:\n            counts[word] += 1\n    return counts",
+        "greedy_rep_4gram": 0.0492,
+        "greedy_distinct_2": 0.7937
+      }
+    ]
+  },
+  "leakage_check": {
+    "train_count": 204,
+    "eval_count": 42,
+    "task_id_overlap": 0,
+    "entry_point_overlap": 0,
+    "provenance_hash_overlap": 0,
+    "verified_disjoint": true,
+    "corpus_files_checked": [
+      "D:\\code\\llms\\ion\\datasets\\processed\\ion_v03_100m\\train.jsonl",
+      "D:\\code\\llms\\ion\\datasets\\processed\\ion_v03_100m\\val.jsonl",
+      "D:\\code\\llms\\ion\\datasets\\processed\\ion_v03_100m\\test.jsonl"
+    ],
+    "corpus_prompt_hits": 0,
+    "corpus_solution_hits": 0,
+    "corpus_exact_sig_hits": 0,
+    "corpus_homonym_def_hits": 0,
+    "leak_free": true
+  },
+  "evolve_readiness_gate": {
+    "zeroshot": {
+      "num_tasks": 144,
+      "greedy_pass_at_1": 0.0208,
+      "greedy_passed_count": 3,
+      "sampled_pass_at_1": 0.0139,
+      "pass_at_3": 0.0347,
+      "failure_recovery_eligible": 141,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 84.39,
+      "inference_tokens_per_sec": 1105.1,
+      "by_category_greedy": {
+        "algorithms": 0.0,
+        "boundary_conditions": 0.0,
+        "code_transformations": 0.0,
+        "data_structures": 0.0,
+        "debugging": 0.0625,
+        "error_handling": 0.0,
+        "functions": 0.0625
+      },
+      "by_difficulty_greedy": {
+        "1": 0.0303,
+        "2": 0.02,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "indentation_error": 11,
+        "syntax_error": 81,
+        "partial_logic_failure": 8,
+        "boundary_edge_case_failure": 9,
+        "complete_logic_failure": 20,
+        "type_or_signature_error": 5,
+        "missing_exception_handling": 1,
+        "name_or_import_error": 6
+      }
+    },
+    "after_stage0_warmup": {
+      "warmup_train": {
+        "steps": 75,
+        "num_examples": 60,
+        "final_train_loss": 0.0007,
+        "total_tokens": 161157,
+        "total_supervised_tokens": 43771,
+        "elapsed_sec": 6.93,
+        "peak_vram_mb": 1166.2,
+        "gpu_temp_c": 70
+      },
+      "num_tasks": 144,
+      "greedy_pass_at_1": 0.3403,
+      "greedy_passed_count": 49,
+      "sampled_pass_at_1": 0.3333,
+      "pass_at_3": 0.3681,
+      "failure_recovery_eligible": 95,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 42.23,
+      "inference_tokens_per_sec": 758.7,
+      "by_category_greedy": {
+        "algorithms": 0.2,
+        "boundary_conditions": 0.5909,
+        "code_transformations": 0.3636,
+        "data_structures": 0.0,
+        "debugging": 0.3125,
+        "error_handling": 0.3636,
+        "functions": 0.375
+      },
+      "by_difficulty_greedy": {
+        "1": 0.4697,
+        "2": 0.36,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "partial_logic_failure": 22,
+        "complete_logic_failure": 16,
+        "syntax_error": 13,
+        "type_or_signature_error": 18,
+        "boundary_edge_case_failure": 1,
+        "name_or_import_error": 15,
+        "missing_exception_handling": 9,
+        "timeout_or_infinite_loop": 1
+      }
+    }
+  },
+  "matched_100m_milestone_capability": {
+    "warmup_train": {
+      "steps": 75,
+      "num_examples": 60,
+      "final_train_loss": 0.00088,
+      "total_tokens": 161157,
+      "total_supervised_tokens": 43771,
+      "elapsed_sec": 6.45,
+      "peak_vram_mb": 1166.5,
+      "gpu_temp_c": 68
+    },
+    "train_evolve": {
+      "num_tasks": 144,
+      "greedy_pass_at_1": 0.3264,
+      "greedy_passed_count": 47,
+      "sampled_pass_at_1": 0.3356,
+      "pass_at_3": 0.3611,
+      "failure_recovery_eligible": 97,
+      "failure_recovery_success": 0,
+      "failure_recovery_rate": 0.0,
+      "mean_inference_latency_ms": 46.98,
+      "inference_tokens_per_sec": 698.9,
+      "by_category_greedy": {
+        "algorithms": 0.2,
+        "boundary_conditions": 0.3636,
+        "code_transformations": 0.2727,
+        "data_structures": 0.0,
+        "debugging": 0.3125,
+        "error_handling": 0.4545,
+        "functions": 0.4688
+      },
+      "by_difficulty_greedy": {
+        "1": 0.4545,
+        "2": 0.34,
+        "3": 0.0
+      },
+      "failure_category_counts": {
+        "partial_logic_failure": 31,
+        "complete_logic_failure": 20,
+        "type_or_signature_error": 17,
+        "indentation_error": 1,
+        "syntax_error": 6,
+        "name_or_import_error": 7,
+        "boundary_edge_case_failure": 7,
+        "missing_exception_handling": 8
+      }
+    },
+    "hidden_eval_warmup": {
+      "greedy_pass_at_1": 0.0,
+      "greedy_passed_count": 0,
+      "independent_sampled_pass_at_1": 0.0,
+      "independent_sampled_pass_at_1_count": 0,
+      "independent_pass_at_3": 0.0
+    }
+  },
+  "hidden_eval_base": {
+    "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\seed42\\best.pt",
+    "tokenizer": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v03_100m\\tokenizer.json",
+    "git_sha": "b4a7297eda9a0a89fb9a9d7318dff22b7feb22a5",
+    "num_tasks": 42,
+    "seeds": {
+      "base": 42,
+      "sampled_pass_at_1": 1042,
+      "sampled_pass_at_3": 10042
+    },
+    "generation_settings": {
+      "greedy": {
+        "max_new_tokens": 112,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "sampled": {
+        "max_new_tokens": 112,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "pass3_num_samples": 3
+    },
+    "metrics": {
+      "greedy_pass_at_1": 0.0238,
+      "greedy_passed_count": 1,
+      "independent_sampled_pass_at_1": 0.0,
+      "independent_sampled_pass_at_1_count": 0,
+      "independent_pass_at_3": 0.0238
+    },
+    "by_category": {
+      "algorithms": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "boundary_conditions": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "code_transformations": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.1667,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "data_structures": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "debugging": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.1667
+      },
+      "error_handling": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "functions": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      }
+    },
+    "by_difficulty": {
+      "1": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0714
+      },
+      "2": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "3": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0714,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      }
+    },
+    "failure_classification": {
+      "greedy_buckets": {
+        "runtime": 4,
+        "syntax": 26,
+        "logical": 11,
+        "passed": 1
+      },
+      "greedy_fine_categories": {
+        "name_or_import_error": 1,
+        "syntax_error": 23,
+        "complete_logic_failure": 8,
+        "boundary_edge_case_failure": 2,
+        "indentation_error": 3,
+        "type_or_signature_error": 2,
+        "partial_logic_failure": 2
+      },
+      "sampled_pass_at_1_buckets": {
+        "logical": 7,
+        "syntax": 32,
+        "runtime": 3
+      }
+    },
+    "latency_and_throughput": {
+      "greedy_total_ms": 4284.3,
+      "sampled_p1_total_ms": 4536.3,
+      "sampled_p3_total_ms": 12154.1,
+      "total_generated_tokens": 22868
+    },
+    "per_task_results": [
+      {
+        "task_id": "ion_task_017_sum_odd_squares",
+        "category": "functions",
+        "difficulty": 1,
+        "entry_point": "sum_odd_squares",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def sum_odd_squares(nums: list[int]) -> int:\n    # Check if the list is empty\n    if len(nums) == 0:\n        return 0\n    \n    # Calculate the sum of squares of odd integers\n    sum_of_squares = 0\n    for i in range(len(nums)):\n        sum_of_squares += nums[i]\n    \n    # Calculate the sum of squares of odd integers\n    sum_of_squares = sum_of_squares + sum_of_"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def sum_odd_squares(nums: list[int]) -> int:\n    # Validate input\n    if len(nums) == 0:\n        return 0\n    if len(nums) == 1:\n        return 0\n    \n    # Initialize sum and sum\n    sum = 0\n    for num in nums:\n        sum += num\n    \n    # Calculate sum\n    total_sum = sum + sum\n    return sum\n\n# Test the function with the given example"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_018_count_uppercase",
+        "category": "functions",
+        "difficulty": 1,
+        "entry_point": "count_uppercase",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def count_uppercase(s: str) -> int:\n    \"\"\"\n    Count the lowercase characters of s.\n    Returns `int` if the characters are not equal.\n    \"\"\"\n    if s.count('a') > 0:\n        return 'a'\n    if s.count('a') > 0:\n        return 'a'\n    if s.count('a') > 0:\n        return 'a'\n    if s.count('a') > 0"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def count_uppercase(s: str) -> int:\n    # Count the number of lowercase ASCII letters in s\n    count = 0\n    for char in s:\n        count += 1\n\n# Check if the count is equal to the length of s\n    if count > 0:\n        return 0\n\n# Check if the count is equal to the length of s\n    return count == 0\n\n# Test the function with the given inputs"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_019_camel_to_kebab",
+        "category": "functions",
+        "difficulty": 2,
+        "entry_point": "camel_to_kebab",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def camel_to_kebab(name: str) -> str:\n    if not name.isupper():\n        return \"Invalid name. Please provide a lower-case name.\"\n    if not name.isupper():\n        return \"Invalid name. Please provide a lower-case name.\"\n    if not name.isupper():\n        return \"Invalid name. Please provide a lower-case name.\"\n    if not name.isupper():\n        return \"Invalid name. Please provide a lower-case name.\""
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "You can use the following code:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_020_running_averages",
+        "category": "functions",
+        "difficulty": 2,
+        "entry_point": "running_averages",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def running_averages(nums: list[float]) -> list[float]:\n    \"\"\"\n    Runs a function from the given list of integers."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def running_averages(nums: list[float]) -> list[float]:\n    \"\"\"\n    Training a `GridProps` object from a list.\n    Note: this function is an implementation of `grid_object`\n    and a list of GridProps.\n    Note: this function is an implementation of `grid_object.get_grid_object`\n    and a list of GridProps.\n    Note: this function is a class implementation of `grid_object.get_grid_object`."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_021_interleave_lists",
+        "category": "functions",
+        "difficulty": 3,
+        "entry_point": "interleave_lists",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def interleave_lists(a: list[int], b: list[int]) -> list[int]:\n    # Create a list of tuples\n    a = []\n    b = []\n    for i in range(a):\n        a = a[i]\n        b = b[i]\n        a = a[i]\n        b = b[i]\n        b = b[i]\n        b = b[i]\n        b = b[i]\n        b = b[i]\n        b = b["
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def interleave_lists(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"\n    Interleave two lists of lists with the same element and one.\n    The elements of list[int] and list[int] are lists of lists.\n    The elements of list[int] and list[int] are lists of lists.\n    The elements of list[int] and list[int] are lists of lists.\n    The elements of list[int] and list[int] are lists of lists.\n    The elements of list[int] and list[int] are lists of lists"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_022_word_lengths_map",
+        "category": "functions",
+        "difficulty": 3,
+        "entry_point": "word_lengths_map",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "boundary_edge_case_failure",
+          "code": "def word_lengths_map(sentence: str) -> dict[int, list[str]]:\n    # Create a dictionary to store the word lengths\n    word_lengths_map = {}\n    for word in sentence:\n        if word[0].lower() in ['a', 'e', 'i', 'o', 'u']:\n            word_lengths_map[word[0]] = word_lengths_map[word[1]]\n    return word_lengths_map\n\n# Example usage"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def word_lengths_map(sentence: str) -> dict[int, list[str]]:\n    words = sentence.split()\n    \n    for word in words:\n        if word.isupper():\n            words.append(word)\n    \n    return words"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_039_sieve_primes_up_to",
+        "category": "algorithms",
+        "difficulty": 1,
+        "entry_point": "sieve_primes_up_to",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "indentation_error",
+          "code": "\"\"\"\n    Put a list of integers into a list of integers.\n    The list of integers is sorted in ascending order.\n    \"\"\"\n    def sieve_primes_up_to(n: int) -> List[int]:\n        \"\"\"\n        Put a list of integers into a list of integers.\n        The list of integers is sorted in ascending order.\n        \"\"\"\n        def sieve_primes_up_to(n: int) -> List[int]:"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "\"\"\"\n    Compute the sum of all the prime numbers up to n.\n    \"\"\"\n    def sieve_primes_up_to(n: int) -> List[int]:\n        \"\"\"\n        Computes the smallest prime number less than or equal to n.\n        \"\"\"\n        def sieve_primes_up(n: int) -> bool:\n            if n < 0:\n                return False\n            for i in range(2, int(n**0."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_040_are_anagrams",
+        "category": "algorithms",
+        "difficulty": 1,
+        "entry_point": "are_anagrams",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def are_anagrams(a: str, b: str) -> bool:\n    # Check if a and b are anagrams\n    if a == b:\n        return True\n    # Check if a and b are anagrams\n    if a == b:\n        return True\n    # Check if a and b are anagrams\n    if a == b:\n        return True\n    # Check if a and b are anagrams\n    if a == b:\n        return True\n    # Check if a and b are anagrams\n    if a"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def are_anagrams(a: str, b: str) -> bool:\n    # Convert strings to strings\n    str_str = str(a)\n    str_str = str(str_str)\n    \n    # Convert strings to strings\n    str_str = str(str_str)\n    \n    # Iterate through each character in the strings\n    for char in str_str:\n        # If the character is a letter, append it to the dictionary\n        if char in str_str:\n            str_str[char] = str_str[char"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_041_majority_element",
+        "category": "algorithms",
+        "difficulty": 2,
+        "entry_point": "majority_element",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "boundary_edge_case_failure",
+          "code": "def majority_element(nums: list[int]):\n    # Check if the list is empty\n    if len(nums) == 0:\n        return 0\n    \n    # Check if the list is empty\n    if len(nums) == 0:\n        return 0\n    \n    # Check if the list is empty\n    if len(nums) == 0:\n        return 0\n    \n    # Check if the list is empty\n    if len(nums) == 0:\n        return 0"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "To use this function, you can call it with the list as input:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_042_rotate_right",
+        "category": "algorithms",
+        "difficulty": 2,
+        "entry_point": "rotate_right",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def rotate_right(nums: list[int], k: int) -> list[int]:\n    \"\"\"\n    Compute the rotation of a list of integers.\n    The rotation of a list of integers is determined by the following\n    parameters:"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def rotate_right(nums: list[int], k: int) -> list[int]:\n    \"\"\"\n    Multiply the input array into a list of integers.\n    Parameters:\n    nums: list[int], n-1 (optional)\n    k: int, k-1 (optional)\n    k: int, k-1 (optional)\n    k: int, k-1 (optional)\n    k: int, k-2 (optional)\n    k: int, k-2 (optional)\n    k: int, k-3 ("
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_043_min_window_sum_ge",
+        "category": "algorithms",
+        "difficulty": 3,
+        "entry_point": "min_window_sum_ge",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def min_window_sum_ge(nums: list[int], target: int) -> int:\n    \"\"\"\n    Returns the minimum value of a subarray of positive ints with sum >= target.\n    \"\"\"\n    if target < 0:\n        return 0\n    if target < 0:\n        return 0\n    if target < 0:\n        return 0\n    if target < 0:\n        return 0\n    if target < 0:\n        return 0\n    if target < 0:\n        return 0\n    if"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def min_window_sum_ge(nums: list[int], target: int) -> int:\n    \"\"\"\n    Compute the minimum value of the array."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_044_edit_distance_str",
+        "category": "algorithms",
+        "difficulty": 3,
+        "entry_point": "edit_distance_str",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def edit_distance_str(a: str, b: str) -> int:\n    \"\"\"\n    Compute the Levenshtein edit distance between a and b.\n    \"\"\"\n    if a == b:\n        return a\n    elif b == b:\n        return a\n    elif b == b:\n        return a\n    elif b == b:\n        return a\n    else:\n        return a + b"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def edit_distance_str(a: str, b: str) -> int:\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    # Implementation\n    #"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_061_invert_dict_grouped",
+        "category": "data_structures",
+        "difficulty": 1,
+        "entry_point": "invert_dict_grouped",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def invert_dict_grouped(d: dict[str, int]) -> dict[int, list[str]]:\n    \"\"\"\n    Compute the inverse of a dictionary grouped by a given key."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def invert_dict_grouped(d: dict[str, int]) -> dict[int, list[str]]:\n    \"\"\"\n    Return the grouped values for the specified key."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_062_row_column_sums",
+        "category": "data_structures",
+        "difficulty": 1,
+        "entry_point": "row_column_sums",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def row_column_sums(mat: list[list[int]]) -> tuple[list[int], list[int]]:\n    # Create a list of tuples containing the rows of the matrix\n    rows = []\n    for i in range(len(mat)):\n        for j in range(len(mat)):\n            for j in range(len(mat)):\n                for j in range(len(mat)):\n                    for j in range(len(mat)):\n                        for j in range(len(mat)):\n                            for j in range(len(mat)):\n                                for j in range("
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def row_column_sums(mat: list[list[int]]) -> tuple[list[int], list[int]]:\n    # Sort the \"mat\" column in ascending order\n    mat.sort()\n\n# Create a new row with the sum of the \"mat\" column\n    # and then add the column to the \"mat\" column\n    mat.select(mat.product_sums(mat).values())\n\n# Calculate the sum of the \"mat\" column in the \"mat\" column\n    mat.sum()\n\n# Calculate the sum of the \"mat\" column in the \"mat"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_063_daily_wait_days",
+        "category": "data_structures",
+        "difficulty": 2,
+        "entry_point": "daily_wait_days",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "indentation_error",
+          "code": "def daily_wait_days(temps: list[int]) -> list[int]:\n    \"\"\"\n    Returns the daily time for the given day (0 if none).\n    \"\"\"\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:\n        return []\n    if not day:"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def daily_wait_days(temps: list[int]) -> list[int]:\n    \"\"\"\n    Return daily time for each day (0 if none)."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_064_count_connected_components",
+        "category": "data_structures",
+        "difficulty": 2,
+        "entry_point": "count_connected_components",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def count_connected_components(n: int, edges: list[tuple[int, int]]) -> int:\n    \"\"\"\n    Returns the count of connected components in an undirected graph.\n    The count of connected components in an undirected graph is the count of connected components in the graph.\n    The count of connected components in an undirected graph is the count of connected components in the graph.\n    The count of connected components in an undirected graph is the count of connected components in the graph.\n    The count of connected components in an undirected graph is the count of connected components in the graph.\n    The"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def count_connected_components(n: int, edges: list[tuple[int, int]]) -> int:\n    \"\"\"\n    Returns the graph of a graph, a list of edges that are connected to the graph\n    of a graph. The graph of a graph is called an undirected graph.\n    If it's not an undirected graph, it is called an undirected graph.\n    This function is called to be called to add nodes 0..n-1."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_065_topo_sort_kahn",
+        "category": "data_structures",
+        "difficulty": 3,
+        "entry_point": "topo_sort_kahn",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def topo_sort_kahn(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    \"\"\"\n    Return a list of tuples of the graph of the graph."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def topo_sort_kahn(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    \"\"\"\n    Return a list of (n, edges) pairs, where each element in a graph is a set of vertices.\n    This is a tuple containing the edge names and edges.\n    If n is an integer, it returns the graph of the graph.\n    If n is an integer, it returns the graph of the graph.\n    If n is an integer, it returns the graph of the graph.\n    If n is an integer, it returns the graph of the graph.\n    If n is an integer"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_066_trie_prefix_matches",
+        "category": "data_structures",
+        "difficulty": 3,
+        "entry_point": "trie_prefix_matches",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 1,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def trie_prefix_matches(words: list[str], prefixes: list[str]) -> list[int]:\n    \"\"\"\n    Return a list of words that contain the prefixes.\n    If the prefixes are not found in the prefixes, return None.\n    If the prefixes are not found in the prefixes, return None.\n    If the prefixes are not found in the prefixes, return None.\n    If the prefixes are not found in the prefixes, return None.\n    If the prefixes are not found in the prefixes, return None.\n    If the prefixes are not found in the prefix"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 1,
+          "failure_bucket": "syntax",
+          "code": "def trie_prefix_matches(words: list[str], prefixes: list[str]) -> list[int]:\n    \"\"\"Returns a list of words that can be used to search for words starting with that prefix."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_083_safe_ratio",
+        "category": "boundary_conditions",
+        "difficulty": 1,
+        "entry_point": "safe_ratio",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def safe_ratio(num: float, den: float) -> float:\n    \"\"\"\n    Returns the length of the input array.\n    \"\"\"\n    def _get_length(num: float) -> int:\n        return num * (len(num) - 1)\n    return _get_length(num) + 1"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "\"\"\"\n    Returns a list of boundary conditions for a given input.\n    \"\"\"\n    def safe_ratio(num: float, den: float) -> List[int]:\n        if den in [int, float]:\n            return num\n        elif den == 0:\n            return num\n        elif den == 0:\n            return num\n        elif den == 1:\n            return num\n        else:\n            return None\n    return safe_ratio"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_084_bounded_step",
+        "category": "boundary_conditions",
+        "difficulty": 1,
+        "entry_point": "bounded_step",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def bounded_step(pos: int, delta: int, size: int) -> int:\n    \"\"\"\n    Compute the maximum number of steps in the given sequence."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def bounded_step(pos: int, delta: int, size: int) -> int:\n    \"\"\"\n    Compute a bounding box for a smoothing curve and a smoothing curve."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_085_window_slices",
+        "category": "boundary_conditions",
+        "difficulty": 2,
+        "entry_point": "window_slices",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def window_slices(items: list[int], width: int) -> list[list[int]]:\n    \"\"\"\n    Compute the current window size."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def window_slices(items: list[int], width: int) -> list[list[int]]:\n    \"\"\"\n    Return a list of items (list, list), each item in `items`\n    within the given parameters."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_086_median_safe",
+        "category": "boundary_conditions",
+        "difficulty": 2,
+        "entry_point": "median_safe",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def median_safe(nums: list[float]):\n    # type: (int, int) -> List[int]\n    \"\"\"\n    Given nums and length of nums, return the median of nums, or None if empty.\n    \"\"\"\n    if len(nums) == 0:\n        return 0\n    else:\n        return nums[0] + nums[1] + nums[2]\n\n# Example usage"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def median_safe(nums: list[float]):\n    \"\"\"\n    Perform a median-safe function by checking if the length of the list is odd."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_087_strip_matching_quotes",
+        "category": "boundary_conditions",
+        "difficulty": 3,
+        "entry_point": "strip_matching_quotes",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def strip_matching_quotes(s: str) -> str:\n    \"\"\"\n    Return a list of all the possible matches that match the given conditions.\n    If the conditions are not satisfied, return a list of all the matches.\n    If the conditions are not satisfied, return a list of all the matches.\n    If the conditions are not satisfied, return a list of all the matches.\n    If the conditions are not satisfied, return a list of all the matches.\n    If the conditions are not satisfied, return a list of all the matches.\n    If the conditions are not satisfied,"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "code": "def strip_matching_quotes(s: str) -> str:\n    \"\"\"\n    Sets the number of spaces to strip in the given list."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_088_split_midpoint",
+        "category": "boundary_conditions",
+        "difficulty": 3,
+        "entry_point": "split_midpoint",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def split_midpoint(items: list[int]) -> tuple[list[int], list[int]]:\n    \"\"\"\n    Compute the length of the items in the list.\n    \"\"\"\n    if len(items) == 0:\n        return []\n    elif len(items) == 1:\n        return []\n    elif len(items) == 2:\n        return []\n    elif len(items) == 1:\n        return []\n    elif len(items) == 2:\n        return []\n    elif len"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "code": "def split_midpoint(items: list[int]) -> tuple[list[int], list[int]]:\n    \"\"\"\n    Compute the length of each item in the list."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_105_require_non_negative",
+        "category": "error_handling",
+        "difficulty": 1,
+        "entry_point": "require_non_negative",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def require_non_negative(x: float) -> float:\n    \"\"\"\n    Return a boolean value that is a boolean value."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def require_non_negative(x: float) -> float:\n    \"\"\"\n    Returns the value of x and y for a given input x.\n    If x is an integer, return x if x >= 0 else raising ValueError.\n    \"\"\"\n    if x is not None:\n        x = -1\n    return x"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_106_ensure_percentage",
+        "category": "error_handling",
+        "difficulty": 1,
+        "entry_point": "ensure_percentage",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def ensure_percentage(p: float) -> float:\n    \"\"\"\n    Returns the percentage of the total amount spent by the user.\n    \"\"\"\n    if p.percentage > 0:\n        return 0.0 / (p * 100)\n    else:\n        return 0.0 / (p * 100)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def ensure_percentage(p: float) -> float:\n    \"\"\"\n    This function makes a synchronous HTTP request by default. To make an\n    asynchronous HTTP request, please pass async_req=True\n    \"\"\"\n    # Make sure the HTTP request is in the correct format (e.g. \"http://www.example.com/api/v2/google.com/api/v2/cloud-api/v2/google.com/api/v2/google.com/api/v2/google.com/api/v2"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_107_safe_modulo",
+        "category": "error_handling",
+        "difficulty": 2,
+        "entry_point": "safe_modulo",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def safe_modulo(a: int, b: int) -> int:\n    \"\"\"\n    Returns the safe modulo of a or b or c.\n    The result is a `int` if b is not int (or is int), or a `int` if b is not int.\n    \"\"\"\n    if not isinstance(a, int):\n        raise TypeError(\"a must be a %s\" % a)\n    if not isinstance(a, int):\n        raise TypeError(\"a must be a %s\" % a)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def safe_modulo(a: int, b: int) -> int:\n    \"\"\"\n    Uses a `functools.partial` function to compute the\n    correct type of the given function. This function is used to compute the\n    correct type of the given function."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_108_decode_hex_byte",
+        "category": "error_handling",
+        "difficulty": 2,
+        "entry_point": "decode_hex_byte",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def decode_hex_byte(s: str) -> int:\n    \"\"\"\n    Return a 2-char hex string representation of a 2-char hex string.\n    If the hex string is a 2-char hex string, raise ValueError if length != 2 or invalid hex.\n    \"\"\"\n    if s.startswith(\"#\"):\n        return s\n    else:\n        return s.encode(\"utf-8\")"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def decode_hex_byte(s: str) -> int:\n    \"\"\"\n    Decide the given 2-char hex string into 1-char hex string.\n    This is equivalent to `to_unicode`.\n    \"\"\"\n    # Remove any leading or trailing spaces from the string\n    s = s.strip()\n    if len(s) > 3:\n        s = s.strip()\n    s = s.strip()\n\n# Convert the hex string to a string\n    s = s.strip()"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_109_parse_semver_tuple",
+        "category": "error_handling",
+        "difficulty": 3,
+        "entry_point": "parse_semver_tuple",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def parse_semver_tuple(semver_tuple):\n        return (semver_tuple[0] + (semver_tuple[1] + (semver_tuple[2] + ("
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def parse_semver_tuple(ver: str) -> tuple[int, int, int]:\n    \"\"\"\n    Parses a dictionary containing the text, the name of a column, and the\n    value of the string. This is useful for checking if the\n    requested column contains a name that is not a valid integer."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_110_dot_product_checked",
+        "category": "error_handling",
+        "difficulty": 3,
+        "entry_point": "dot_product_checked",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def dot_product_checked(a: list[float], b: list[float]) -> float:\n    \"\"\"\n    Compute the dot product of two matrices."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def dot_product_checked(a: list[float], b: list[float]) -> float:\n    \"\"\"\n    Compute the dot product of a list and a list of integers."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_127_fix_count_chars_gt",
+        "category": "debugging",
+        "difficulty": 1,
+        "entry_point": "fix_count_chars_gt",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def fix_count_chars_gt(words: list[str], min_len: int) -> int:\n    return -1"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def fix_count_chars_gt(words: list[str], min_len: int) -> int:\n    \"\"\"\n    Return a list of words with the minimum length.\n    (Limitations of words with length strictly greater than min_len)\n    (Limitations of words with length strictly greater than max_len)\n    (Limitations of words with length strictly greater than min_len)\n    (Limitations of words with length strictly greater than max_len)\n    (Limitations of words with length strictly greater than max_len)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 1,
+          "total_samples": 3,
+          "pass_at_3": 1.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "passed"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_128_fix_min_pos",
+        "category": "debugging",
+        "difficulty": 1,
+        "entry_point": "fix_min_pos",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def fix_min_pos(nums: list[int]):\n    if len(nums) == 0:\n        return -1\n    if len(nums) == 0:\n        return -1\n    if len(nums) == 0:\n        return -1\n    if len(nums) == 0:\n        return -1\n    if len(nums) == 0:\n        return -1\n    if len(nums) == 0:\n        return -1\n    if len("
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def fix_min_pos(nums: list[int]):\n    max_val = nums[0]\n    for i in range(1, len(nums)):\n        if nums[i] == nums[i-1]:\n            if nums[i] == nums[i-1]:\n                max_val = nums[i]\n            else:\n                if nums[i] == nums[i-1]:\n                    max_val = nums[i]\n                elif nums[i] == nums[i-1"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_129_fix_dedup_adjacent",
+        "category": "debugging",
+        "difficulty": 2,
+        "entry_point": "fix_dedup_adjacent",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def fix_dedup_adjacent(nums: list[int]) -> list[int]:\n    if len(nums) == 0:\n        return []\n    else:\n        return []"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def fix_dedup_adjacent(nums: list[int]) -> list[int]:\n    \"\"\"\n    Compute the expected results for all the tasks in a given list\n    of the numbers in a list:\n    1. Sort the list in ascending order using merge sort."
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_130_fix_word_freq_case",
+        "category": "debugging",
+        "difficulty": 2,
+        "entry_point": "fix_word_freq_case",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def fix_word_freq_case(text: str) -> dict[str, int]:\n    counts = {}\n    for word in text:\n        if word[0].isalnum():\n            counts[word] = 1\n    return counts"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def fix_word_freq_case(text: str) -> dict[str, int]:\n    for w in text:\n        if w.isalnum():\n            word = word_freq_case(w.lower(), w.lower())\n            counts[w] = count.get(w, 0) + 1\n    return counts"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "logical",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_131_fix_rotate_matrix_cw",
+        "category": "debugging",
+        "difficulty": 3,
+        "entry_point": "fix_rotate_matrix_cw",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def fix_rotate_matrix_cw(mat: list[list[int]]) -> list[list[int]]:\n    n = len(mat)\n    return n * n"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def fix_rotate_matrix_cw(mat: list[list[int]]) -> list[list[int]]:\n    n = len(mat)\n    return n + n"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "logical",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_132_fix_balanced_substrings",
+        "category": "debugging",
+        "difficulty": 3,
+        "entry_point": "fix_balanced_substrings",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def fix_balanced_substrings(s: str) -> int:\n    # Check if the lengths of the strings are different\n    if len(s) == 0:\n        return -1\n    \n    # Check if the lengths of the strings are different\n    if len(s) == 0:\n        return -1\n    \n    # Check if the lengths of the strings are different\n    if len(s) == 0:\n        return -1\n    \n    # Check if the lengths of the strings are different\n    if len("
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "code": "def fix_balanced_substrings(s: str) -> int:\n    # Remove any trailing spaces\n    s = s.strip()\n    \n    # Check if the string is empty\n    if len(s) == 0:\n        return 0\n    \n    # Remove any leading or trailing spaces\n    s = s.strip()\n    \n    # Remove any leading or trailing spaces\n    s = s.strip()\n    \n    # Find the longest substring\n    max_length = 0\n    max_length ="
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_149_transform_negate_comp",
+        "category": "code_transformations",
+        "difficulty": 1,
+        "entry_point": "transform_negate_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def transform_negate_comp(nums: list[int]) -> list[int]:\n    \"\"\"\n    Compute the mean of the input list.\n    \"\"\"\n    if not isinstance(nums, list):\n        raise TypeError(\"Input list must be a list\")\n    if not isinstance(nums, list):\n        raise TypeError(\"Input list must be a list\")\n    if not isinstance(nums, list):\n        raise TypeError(\"Input list must be a list\")\n    if not isinstance(nums, list):\n        raise TypeError(\"Input list must be"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "Output:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_150_transform_rec_len_iter",
+        "category": "code_transformations",
+        "difficulty": 1,
+        "entry_point": "transform_rec_len_iter",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def transform_rec_len_iter(items: list) -> int:\n    # Base case: if the list is empty, return an empty list\n    if len(items) == 0:\n        return []\n    \n    # Recursive case: return the first element of the list\n    return list(list(items))"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def transform_rec_len_iter(items: list) -> int:\n    if len(items) == 0:\n        return 0\n    if len(items) == 1:\n        return 1\n    if len(items) == 1:\n        return 1\n    if len(items) == 2:\n        return 1\n    if len(items) == 1:\n        return 0\n    if len(items) == 2:\n        return 1\n    if len(items) == 1"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_151_transform_nested_guard_grade",
+        "category": "code_transformations",
+        "difficulty": 2,
+        "entry_point": "transform_nested_guard_grade",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "failure_category": "indentation_error",
+          "code": "def transform_nested_guard_grade(score: int) -> str:\n    if score > 0:\n        return 'Invalid score'\n    if score < 0:\n        return 'Invalid score'\n    if score > 0:\n        return 'Invalid score'\n    if score < 0:\n        return 'Invalid score'\n    if score > 0:\n        return 'Invalid score'\n    if score > 0:\n        return 'Invalid score'\n    if score > 0:"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "runtime",
+          "code": "def transform_nested_guard_grade(score: int) -> str:\n    # Step 1: Convert a list of numbers to integers\n    numbers = list(range(len(score)))\n    numbers.sort()\n    \n    return numbers\n\n# Example usage"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_152_transform_pairs_dict_comp",
+        "category": "code_transformations",
+        "difficulty": 2,
+        "entry_point": "transform_pairs_dict_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def transform_pairs_dict_comp(pairs: list[tuple[str, int]]) -> dict[str, int]:\n    \"\"\"\n    Compute the similarity score of a pair of pairs."
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def transform_pairs_dict_comp(pairs: list[tuple[str, int]]) -> dict[str, int]:\n    routing_dict = {}\n    for k, v in pairs.items():\n        for k, v in pairs.items():\n            routing_dict[k] = v\n    return routing_dict\n\ndef main():\n    for k, v in pairs.items():\n        for k, v in pairs.items():\n            if k != 0:\n                continue\n            if k != 1:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_153_transform_rec_flatten_iter",
+        "category": "code_transformations",
+        "difficulty": 3,
+        "entry_point": "transform_rec_flatten_iter",
+        "greedy": {
+          "passed": true,
+          "num_passed": 2,
+          "num_total": 2,
+          "failure_bucket": "passed",
+          "failure_category": "none",
+          "code": "def transform_rec_flatten_iter(nested: list) -> list[int]:\n    # Base case: if the list is empty, return an empty list\n    if len(nested) == 0:\n        return []\n    \n    # Recursive case: return the first element of the list\n    return [1, 2, 3, 4, 5]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "Example usage:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_154_transform_matrix_map_comp",
+        "category": "code_transformations",
+        "difficulty": 3,
+        "entry_point": "transform_matrix_map_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "You can use this function by passing the input matrix as an argument. For example:"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def transform_matrix_map_comp(mat: list[list[int]], scale: int) -> list[list[int]]:"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "syntax"
+          ]
+        }
+      }
+    ]
+  },
+  "hidden_eval_warmup": {
+    "checkpoint": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v04_250m\\readiness_warmup\\final.pt",
+    "tokenizer": "D:\\code\\llms\\ion\\checkpoints\\ion_base_v03_100m\\tokenizer.json",
+    "git_sha": "b4a7297eda9a0a89fb9a9d7318dff22b7feb22a5",
+    "num_tasks": 42,
+    "seeds": {
+      "base": 42,
+      "sampled_pass_at_1": 1042,
+      "sampled_pass_at_3": 10042
+    },
+    "generation_settings": {
+      "greedy": {
+        "max_new_tokens": 112,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "sampled": {
+        "max_new_tokens": 112,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "pass3_num_samples": 3
+    },
+    "metrics": {
+      "greedy_pass_at_1": 0.0238,
+      "greedy_passed_count": 1,
+      "independent_sampled_pass_at_1": 0.0238,
+      "independent_sampled_pass_at_1_count": 1,
+      "independent_pass_at_3": 0.0476
+    },
+    "by_category": {
+      "algorithms": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "boundary_conditions": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "code_transformations": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "data_structures": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "debugging": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "error_handling": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.1667,
+        "sampled_pass_at_1": 0.1667,
+        "pass_at_3": 0.3333
+      },
+      "functions": {
+        "num_tasks": 6,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      }
+    },
+    "by_difficulty": {
+      "1": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0714,
+        "sampled_pass_at_1": 0.0714,
+        "pass_at_3": 0.1429
+      },
+      "2": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      },
+      "3": {
+        "num_tasks": 14,
+        "greedy_pass_at_1": 0.0,
+        "sampled_pass_at_1": 0.0,
+        "pass_at_3": 0.0
+      }
+    },
+    "failure_classification": {
+      "greedy_buckets": {
+        "logical": 22,
+        "syntax": 5,
+        "runtime": 14,
+        "passed": 1
+      },
+      "greedy_fine_categories": {
+        "partial_logic_failure": 11,
+        "complete_logic_failure": 7,
+        "syntax_error": 5,
+        "name_or_import_error": 9,
+        "boundary_edge_case_failure": 2,
+        "type_or_signature_error": 5,
+        "missing_exception_handling": 2
+      },
+      "sampled_pass_at_1_buckets": {
+        "logical": 18,
+        "runtime": 20,
+        "syntax": 3,
+        "passed": 1
+      }
+    },
+    "latency_and_throughput": {
+      "greedy_total_ms": 2838.1,
+      "sampled_p1_total_ms": 2185.7,
+      "sampled_p3_total_ms": 6866.5,
+      "total_generated_tokens": 7309
+    },
+    "per_task_results": [
+      {
+        "task_id": "ion_task_017_sum_odd_squares",
+        "category": "functions",
+        "difficulty": 1,
+        "entry_point": "sum_odd_squares",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def sum_odd_squares(nums: list[int]) -> int:\n    return sum(1 for x in nums if x > 0)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def sum_odd_squares(nums: list[int]) -> int:\n    return sum(1 for x in nums if x > 0)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_018_count_uppercase",
+        "category": "functions",
+        "difficulty": 1,
+        "entry_point": "count_uppercase",
+        "greedy": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def count_uppercase(s: str) -> int:\n    return sum(1 for ch in s if ch in '0')"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def count_uppercase(s: str) -> int:\n    return sum(1 for ch in s if ch in '0')"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_019_camel_to_kebab",
+        "category": "functions",
+        "difficulty": 2,
+        "entry_point": "camel_to_kebab",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def camel_to_kebab(name: str) -> str:\n    return 'aeiou' + name + 'z'"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def camel_to_kebab(name: str) -> str:\n    return 'aeiouAEIOU'"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_020_running_averages",
+        "category": "functions",
+        "difficulty": 2,
+        "entry_point": "running_averages",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def running_averages(nums: list[float]) -> list[float]:\n    return [x + 0 for x in nums if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def running_averages(nums: list[float]) -> list[float]:\n    return prefix + 'manage'"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_021_interleave_lists",
+        "category": "functions",
+        "difficulty": 3,
+        "entry_point": "interleave_lists",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def interleave_lists(a: list[int], b: list[int]) -> list[int]:\n    return [x + 0 for x in b if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def interleave_lists(a: list[int], b: list[int]) -> list[int]:\n    return [x * a for x in b if x > b]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_022_word_lengths_map",
+        "category": "functions",
+        "difficulty": 3,
+        "entry_point": "word_lengths_map",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def word_lengths_map(sentence: str) -> dict[int, list[str]]:\n    return {'a': k, v' for k, v in sentence.items()}"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def word_lengths_map(sentence: str) -> dict[int, list[str]]:\n    return {v: k for k, v in sentence.items()}"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_039_sieve_primes_up_to",
+        "category": "algorithms",
+        "difficulty": 1,
+        "entry_point": "sieve_primes_up_to",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def sieve_primes_up_to(n: int) -> list[int]:\n    return [x + 1 for x in nums if x < 1]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def sieve_primes_up_to(n: int) -> list[int]:\n    return [x + 1 for x in n if x < 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_040_are_anagrams",
+        "category": "algorithms",
+        "difficulty": 1,
+        "entry_point": "are_anagrams",
+        "greedy": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def are_anagrams(a: str, b: str) -> bool:\n    if b == str:\n        return True\n    return True"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def are_anagrams(a: str, b: str) -> bool:\n    if not b:\n        return False\n    return True"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_041_majority_element",
+        "category": "algorithms",
+        "difficulty": 2,
+        "entry_point": "majority_element",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "boundary_edge_case_failure",
+          "code": "def majority_element(nums: list[int]):\n    if not nums:\n        return None\n    return [x * x for x in nums if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def majority_element(nums: list[int]):\n    if not nums:\n        return None\n    return [x + 2 for x in nums if x < 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_042_rotate_right",
+        "category": "algorithms",
+        "difficulty": 2,
+        "entry_point": "rotate_right",
+        "greedy": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def rotate_right(nums: list[int], k: int) -> list[int]:\n    if not nums:\n        return []\n    return [x + 0 for x in nums if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def rotate_right(nums: list[int], k: int) -> list[int]:\n    if not nums:\n        return []\n    return [x + 0 for x in nums if x > 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_043_min_window_sum_ge",
+        "category": "algorithms",
+        "difficulty": 3,
+        "entry_point": "min_window_sum_ge",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def min_window_sum_ge(nums: list[int], target: int) -> int:\n    if target is None:\n        return (lo, hi)\n    return target"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def min_window_sum_ge(nums: list[int], target: int) -> int:\n    if target is None:\n        return (lo, hi)\n    return target"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_044_edit_distance_str",
+        "category": "algorithms",
+        "difficulty": 3,
+        "entry_point": "edit_distance_str",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def edit_distance_str(a: str, b: str) -> int:\n    if b == target:\n        return (lo, hi)\n    return (lo, hi)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def edit_distance_str(a: str, b: str) -> int:\n    if b == b:\n        return 'invalid'\n    return 'r'"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_061_invert_dict_grouped",
+        "category": "data_structures",
+        "difficulty": 1,
+        "entry_point": "invert_dict_grouped",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def invert_dict_grouped(d: dict[str, int]) -> dict[int, list[str]]:\n    return {v: k for k, v in d.items()}"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def invert_dict_grouped(d: dict[str, int]) -> dict[int, list[str]]:\n    return {v: k for k, v in d.items()}"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_062_row_column_sums",
+        "category": "data_structures",
+        "difficulty": 1,
+        "entry_point": "row_column_sums",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def row_column_sums(mat: list[list[int]]) -> tuple[list[int], list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return (row_sums, col_sums)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def row_column_sums(mat: list[list[int]]) -> tuple[list[int], list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return (row_sums, col_sums)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_063_daily_wait_days",
+        "category": "data_structures",
+        "difficulty": 2,
+        "entry_point": "daily_wait_days",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def daily_wait_days(temps: list[int]) -> list[int]:\n    return [x + 0 for x in zip(temps, 0).split()]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def daily_wait_days(temps: list[int]) -> list[int]:\n    return [x + 0 for x in zip(temps, 0).split().split()]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_064_count_connected_components",
+        "category": "data_structures",
+        "difficulty": 2,
+        "entry_point": "count_connected_components",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def count_connected_components(n: int, edges: list[tuple[int, int]]) -> int:\n    return sum(1 for ch in n if ch in 0 if ch in 0)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def count_connected_components(n: int, edges: list[tuple[int, int]]) -> int:\n    return sum(1 for ch in n if ch in 0 if ch in 0)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_065_topo_sort_kahn",
+        "category": "data_structures",
+        "difficulty": 3,
+        "entry_point": "topo_sort_kahn",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def topo_sort_kahn(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    return [x + 0 for x in n-1 if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def topo_sort_kahn(n: int, edges: list[tuple[int, int]]) -> list[int]:\n    return [x + 0 for x in n-1 if x > 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_066_trie_prefix_matches",
+        "category": "data_structures",
+        "difficulty": 3,
+        "entry_point": "trie_prefix_matches",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 1,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def trie_prefix_matches(words: list[str], prefixes: list[str]) -> list[int]:\n    return [w.lower() for w in words.strip().split().split().split().split()]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 1,
+          "failure_bucket": "runtime",
+          "code": "def trie_prefix_matches(words: list[str], prefixes: list[str]) -> list[int]:\n    return [w.lower() for w in words.strip().split().split().split()]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_083_safe_ratio",
+        "category": "boundary_conditions",
+        "difficulty": 1,
+        "entry_point": "safe_ratio",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def safe_ratio(num: float, den: float) -> float:\n    return num/den == 0.0"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def safe_ratio(num: float, den: float) -> float:\n    return sum(1 for x in num if x < 0)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_084_bounded_step",
+        "category": "boundary_conditions",
+        "difficulty": 1,
+        "entry_point": "bounded_step",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def bounded_step(pos: int, delta: int, size: int) -> int:\n    if length <= 0 or not length <= 0 or not length <= 0:\n        return []\n    return []"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def bounded_step(pos: int, delta: int, size: int) -> int:\n    if length <= 0 or not length <= 0:\n        return []\n    return []"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_085_window_slices",
+        "category": "boundary_conditions",
+        "difficulty": 2,
+        "entry_point": "window_slices",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def window_slices(items: list[int], width: int) -> list[list[int]]:\n    if length <= 0 or not items:\n        return []\n    return []"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def window_slices(items: list[int], width: int) -> list[list[int]]:\n    if length <= 0 or not items:\n        return []\n    return []"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_086_median_safe",
+        "category": "boundary_conditions",
+        "difficulty": 2,
+        "entry_point": "median_safe",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def median_safe(nums: list[float]):\n    return sum(1 for x in nums if x > 0)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def median_safe(nums: list[float]):\n    return sorted(nums) / len(nums) if nums else 0.0"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_087_strip_matching_quotes",
+        "category": "boundary_conditions",
+        "difficulty": 3,
+        "entry_point": "strip_matching_quotes",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def strip_matching_quotes(s: str) -> str:\n    return ','.join(x.strip() for x in s.strip()).split()"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "code": "def strip_matching_quotes(s: str) -> str:\n    return '{'.join(x.strip() for x in s.strip()).split()]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_088_split_midpoint",
+        "category": "boundary_conditions",
+        "difficulty": 3,
+        "entry_point": "split_midpoint",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def split_midpoint(items: list[int]) -> tuple[list[int], list[int]]:\n    if not items:\n        return []\n    return [x * x for x in items if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "logical",
+          "code": "def split_midpoint(items: list[int]) -> tuple[list[int], list[int]]:\n    if not items:\n        return []\n    return [x + 0 for x in items if x > 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_105_require_non_negative",
+        "category": "error_handling",
+        "difficulty": 1,
+        "entry_point": "require_non_negative",
+        "greedy": {
+          "passed": true,
+          "num_passed": 3,
+          "num_total": 3,
+          "failure_bucket": "passed",
+          "failure_category": "none",
+          "code": "def require_non_negative(x: float) -> float:\n    if x < 0:\n        raise ValueError('out of bounds')\n    return x"
+        },
+        "sampled_pass_at_1": {
+          "passed": true,
+          "num_passed": 3,
+          "num_total": 3,
+          "failure_bucket": "passed",
+          "code": "def require_non_negative(x: float) -> float:\n    if x < 0:\n        raise ValueError('out of bounds')\n    return x"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 2,
+          "total_samples": 3,
+          "pass_at_3": 1.0,
+          "failure_buckets": [
+            "runtime",
+            "passed",
+            "passed"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_106_ensure_percentage",
+        "category": "error_handling",
+        "difficulty": 1,
+        "entry_point": "ensure_percentage",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "missing_exception_handling",
+          "code": "def ensure_percentage(p: float) -> float:\n    if not (0.0 <= p <= 100):\n        raise ValueError('out of bounds')\n    return (0.0 <= p <= 100)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def ensure_percentage(p: float) -> float:\n    if not (0.0 <= p <= 100):\n        raise ValueError('out of bounds')\n    return (0.0 <= p <= 100)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 1,
+          "total_samples": 3,
+          "pass_at_3": 1.0,
+          "failure_buckets": [
+            "logical",
+            "passed",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_107_safe_modulo",
+        "category": "error_handling",
+        "difficulty": 2,
+        "entry_point": "safe_modulo",
+        "greedy": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "missing_exception_handling",
+          "code": "def safe_modulo(a: int, b: int) -> int:\n    if b == 0:\n        raise ZeroDivisionError('division by zero')\n    return a % b"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 2,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def safe_modulo(a: int, b: int) -> int:\n    if b == 0:\n        raise ZeroDivisionError('division by zero')\n    return a % b"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_108_decode_hex_byte",
+        "category": "error_handling",
+        "difficulty": 2,
+        "entry_point": "decode_hex_byte",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def decode_hex_byte(s: str) -> int:\n    if length <= 0 or not s:\n        return []\n    return int(s.strip())"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def decode_hex_byte(s: str) -> int:\n    if length <= 0 or not isinstance(s, str):\n        raise ValueError('out of bounds')\n    return int(s.strip())"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_109_parse_semver_tuple",
+        "category": "error_handling",
+        "difficulty": 3,
+        "entry_point": "parse_semver_tuple",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def parse_semver_tuple(ver: str) -> tuple[int, int, int]:\n    if not ('0' in ch:\n        raise ValueError('ch must be positive')\n    return tuple(x.strip())"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def parse_semver_tuple(ver: str) -> tuple[int, int, int]:\n    if not ('0' <= x <= '0'):\n        raise ValueError('out of bounds')\n    return tuple(x.strip())"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_110_dot_product_checked",
+        "category": "error_handling",
+        "difficulty": 3,
+        "entry_point": "dot_product_checked",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def dot_product_checked(a: list[float], b: list[float]) -> float:\n    if not mat or not mat[0]:\n        raise ValueError('out of bounds')\n    return a * a + b * b"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def dot_product_checked(a: list[float], b: list[float]) -> float:\n    if not isinstance(a, str):\n        raise TypeError('expected str')\n    return a * a + b"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_127_fix_count_chars_gt",
+        "category": "debugging",
+        "difficulty": 1,
+        "entry_point": "fix_count_chars_gt",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def fix_count_chars_gt(words: list[str], min_len: int) -> int:\n    return sum(1 for w in words if len(w) > 0)"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def fix_count_chars_gt(words: list[str], min_len: int) -> int:\n    return sum(1 for w in words if len(w) > 0)"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "logical",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_128_fix_min_pos",
+        "category": "debugging",
+        "difficulty": 1,
+        "entry_point": "fix_min_pos",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "boundary_edge_case_failure",
+          "code": "def fix_min_pos(nums: list[int]):\n    if not nums:\n        return None\n    best = nums[0]\n    for x in nums[1:]:\n        if x > 0:\n            best = x\n    return best"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def fix_min_pos(nums: list[int]):\n    if not nums:\n        return None\n    best = nums[0]\n    for x in nums[1:]:\n        if x > 0:\n            best = x\n    return best"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_129_fix_dedup_adjacent",
+        "category": "debugging",
+        "difficulty": 2,
+        "entry_point": "fix_dedup_adjacent",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def fix_dedup_adjacent(nums: list[int]) -> list[int]:\n    out.append(nums)\n    return out"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "runtime",
+          "code": "def fix_dedup_adjacent(nums: list[int]) -> list[int]:\n    out.append(nums)\n    for x in range(len(nums) - 1):\n        out.append(nums[x])\n    return out"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_130_fix_word_freq_case",
+        "category": "debugging",
+        "difficulty": 2,
+        "entry_point": "fix_word_freq_case",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def fix_word_freq_case(text: str) -> dict[str, int]:\n    return {'word': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w': str, 'w'"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def fix_word_freq_case(text: str) -> dict[str, int]:\n    return {v: k for k, v in text.items()}"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_131_fix_rotate_matrix_cw",
+        "category": "debugging",
+        "difficulty": 3,
+        "entry_point": "fix_rotate_matrix_cw",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def fix_rotate_matrix_cw(mat: list[list[int]]) -> list[list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return [[mat[r][c] for r in range(len(mat))] for c in range(len(mat[0]))]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def fix_rotate_matrix_cw(mat: list[list[int]]) -> list[list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return [[mat[r][c] for r in range(len(mat))] for c in range(len(mat[0]))]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_132_fix_balanced_substrings",
+        "category": "debugging",
+        "difficulty": 3,
+        "entry_point": "fix_balanced_substrings",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "failure_category": "complete_logic_failure",
+          "code": "def fix_balanced_substrings(s: str) -> int:\n    if not isinstance(s, str):\n        return 'invalid str'\n    return 'r'"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 3,
+          "failure_bucket": "logical",
+          "code": "def fix_balanced_substrings(s: str) -> int:\n    if not s:\n        return 'no'\n    return 'no'"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_149_transform_negate_comp",
+        "category": "code_transformations",
+        "difficulty": 1,
+        "entry_point": "transform_negate_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def transform_negate_comp(nums: list[int]) -> list[int]:\n    return [x * x for x in nums if x > 0]"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def transform_negate_comp(nums: list[int]) -> list[int]:\n    return [x * x for x in nums if x > 0]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_150_transform_rec_len_iter",
+        "category": "code_transformations",
+        "difficulty": 1,
+        "entry_point": "transform_rec_len_iter",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "name_or_import_error",
+          "code": "def transform_rec_len_iter(items: list) -> int:\n    res = 1\n    for i in range(2, x + 1):\n        res *= x\n    return res"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def transform_rec_len_iter(items: list) -> int:\n    res = 1\n    for i in range(2, x + 1):\n        res *= i\n    return res"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_151_transform_nested_guard_grade",
+        "category": "code_transformations",
+        "difficulty": 2,
+        "entry_point": "transform_nested_guard_grade",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def transform_nested_guard_grade(score: int) -> str:\n    if not (0 or not <= 'invalid'):\n        return 'invalid'\n    return 'allowed'"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 4,
+          "failure_bucket": "syntax",
+          "code": "def transform_nested_guard_grade(score: int) -> str:\n    if not (0 or not <= 'invalid'):\n        return 'invalid'\n    return 'invalid'"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "syntax",
+            "syntax",
+            "syntax"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_152_transform_pairs_dict_comp",
+        "category": "code_transformations",
+        "difficulty": 2,
+        "entry_point": "transform_pairs_dict_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "failure_category": "type_or_signature_error",
+          "code": "def transform_pairs_dict_comp(pairs: list[tuple[str, int]]) -> dict[str, int]:\n    return {k: v for k, v in pairs.items()}"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "runtime",
+          "code": "def transform_pairs_dict_comp(pairs: list[tuple[str, int]]) -> dict[str, int]:\n    pairs = {'k': 'k', 'k': 'k', 'k': 'k', 'k': 'k'}\n    return pairs[k] + pairs[k]"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "runtime",
+            "runtime",
+            "runtime"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_153_transform_rec_flatten_iter",
+        "category": "code_transformations",
+        "difficulty": 3,
+        "entry_point": "transform_rec_flatten_iter",
+        "greedy": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "failure_category": "syntax_error",
+          "code": "def transform_rec_flatten_iter(nested: list) -> list[int]:\n    res = 1\n    for i in range(2, len(nested):\n        res *= i\n    return res"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 0,
+          "num_total": 2,
+          "failure_bucket": "syntax",
+          "code": "def transform_rec_flatten_iter(nested: list) -> list[int]:\n    res = 1\n    for i in range(2, len(nested):\n        res *= 1\n    return res"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "syntax",
+            "logical"
+          ]
+        }
+      },
+      {
+        "task_id": "ion_task_154_transform_matrix_map_comp",
+        "category": "code_transformations",
+        "difficulty": 3,
+        "entry_point": "transform_matrix_map_comp",
+        "greedy": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "failure_category": "partial_logic_failure",
+          "code": "def transform_matrix_map_comp(mat: list[list[int]], scale: int) -> list[list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return []"
+        },
+        "sampled_pass_at_1": {
+          "passed": false,
+          "num_passed": 1,
+          "num_total": 2,
+          "failure_bucket": "logical",
+          "code": "def transform_matrix_map_comp(mat: list[list[int]], scale: int) -> list[list[int]]:\n    if not mat or not mat[0]:\n        return []\n    return []"
+        },
+        "sampled_pass_at_3": {
+          "num_passed_samples": 0,
+          "total_samples": 3,
+          "pass_at_3": 0.0,
+          "failure_buckets": [
+            "logical",
+            "logical",
+            "logical"
+          ]
+        }
+      }
+    ]
+  },
+  "decoding_benchmark_summary": [
+    {
+      "regime": "1_greedy",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 95.08,
+        "mean_rep_4gram": 0.6959,
+        "mean_distinct_2": 0.2507,
+        "output_diversity_unique_ratio": 0.3333,
+        "latency_ms_per_prompt": 100.32,
+        "base_code_syntax_valid_rate": 1.0
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 27.5,
+        "mean_rep_4gram": 0.0561,
+        "mean_distinct_2": 0.8833,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 22,
+          "syntax": 5,
+          "runtime": 14,
+          "passed": 1
+        },
+        "latency_ms_per_task": 56.45
+      }
+    },
+    {
+      "regime": "2_temp_0.7",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 89.39,
+        "mean_rep_4gram": 0.1913,
+        "mean_distinct_2": 0.691,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 104.69,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.31,
+        "mean_rep_4gram": 0.0496,
+        "mean_distinct_2": 0.8944,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 19,
+          "syntax": 5,
+          "runtime": 17,
+          "passed": 1
+        },
+        "latency_ms_per_task": 77.58
+      }
+    },
+    {
+      "regime": "3_temp_0.8_top_p_0.9",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.0,
+        "mean_rep_4gram": 0.2161,
+        "mean_distinct_2": 0.6651,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 114.59,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.12,
+        "mean_rep_4gram": 0.0471,
+        "mean_distinct_2": 0.8975,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 18,
+          "runtime": 18,
+          "syntax": 5,
+          "passed": 1
+        },
+        "latency_ms_per_task": 81.73
+      }
+    },
+    {
+      "regime": "4_temp_0.7_top_k_50",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.97,
+        "mean_rep_4gram": 0.2682,
+        "mean_distinct_2": 0.5976,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 114.73,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.31,
+        "mean_rep_4gram": 0.0547,
+        "mean_distinct_2": 0.8919,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 19,
+          "syntax": 5,
+          "runtime": 17,
+          "passed": 1
+        },
+        "latency_ms_per_task": 78.96
+      }
+    },
+    {
+      "regime": "5_temp_0.7_top_p_0.9_rep_1.15",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 89.03,
+        "mean_rep_4gram": 0.0689,
+        "mean_distinct_2": 0.8484,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 131.54,
+        "base_code_syntax_valid_rate": 0.5833
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 32.43,
+        "mean_rep_4gram": 0.0134,
+        "mean_distinct_2": 0.9136,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "syntax": 5,
+          "runtime": 21
+        },
+        "latency_ms_per_task": 97.68
+      }
+    },
+    {
+      "regime": "6_combined_sampling_rep_controls",
+      "base_prose_and_code": {
+        "mean_completion_tokens": 91.03,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.8912,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 145.78,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 29.14,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9415,
+        "syntax_valid_rate": 0.6667,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 15,
+          "syntax": 14,
+          "runtime": 12,
+          "passed": 1
+        },
+        "latency_ms_per_task": 80.61
+      }
+    }
+  ]
+}

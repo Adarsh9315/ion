@@ -1,0 +1,240 @@
+{
+  "seed": 42,
+  "base_prompts": 12,
+  "hidden_eval_tasks": 42,
+  "regimes": [
+    {
+      "regime": "1_greedy",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": false,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 95.08,
+        "mean_rep_4gram": 0.6959,
+        "mean_distinct_2": 0.2507,
+        "output_diversity_unique_ratio": 0.3333,
+        "latency_ms_per_prompt": 100.32,
+        "base_code_syntax_valid_rate": 1.0
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 27.5,
+        "mean_rep_4gram": 0.0561,
+        "mean_distinct_2": 0.8833,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 22,
+          "syntax": 5,
+          "runtime": 14,
+          "passed": 1
+        },
+        "latency_ms_per_task": 56.45
+      },
+      "sample_prose": " the dynamics of the system of motion. The dynamics of the system of motion are described in terms of the motion of the system. The dynamics of the system of mo",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if not isinstance(a, list):\n        raise TypeError(\"a must be a list\")\n    if not"
+    },
+    {
+      "regime": "2_temp_0.7",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 89.39,
+        "mean_rep_4gram": 0.1913,
+        "mean_distinct_2": 0.691,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 104.69,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.31,
+        "mean_rep_4gram": 0.0496,
+        "mean_distinct_2": 0.8944,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 19,
+          "syntax": 5,
+          "runtime": 17,
+          "passed": 1
+        },
+        "latency_ms_per_task": 77.58
+      },
+      "sample_prose": " the interactions between the two surfaces (this is the exterior of the plane) and a non-mathematical constant (e.g. the interaction of any two surfaces). The 2",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if b[0].lower() != 'aeiou':\n        return 0\n\nif len(a) == 0:\n        return a[0] "
+    },
+    {
+      "regime": "3_temp_0.8_top_p_0.9",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.8,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.0,
+        "mean_rep_4gram": 0.2161,
+        "mean_distinct_2": 0.6651,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 114.59,
+        "base_code_syntax_valid_rate": 0.4167
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.12,
+        "mean_rep_4gram": 0.0471,
+        "mean_distinct_2": 0.8975,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 18,
+          "runtime": 18,
+          "syntax": 5,
+          "passed": 1
+        },
+        "latency_ms_per_task": 81.73
+      },
+      "sample_prose": " the interactions between the particle and the density of the particle.\n\nTheorists use quantum mechanics to describe the phenomena, and their theories, and to e",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if b[0].lower() != 'aeiou':\n        return [a[0] for a in b[0].lower()]\n    else:\n"
+    },
+    {
+      "regime": "4_temp_0.7_top_k_50",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 1.0,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 90.97,
+        "mean_rep_4gram": 0.2682,
+        "mean_distinct_2": 0.5976,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 114.73,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 30.31,
+        "mean_rep_4gram": 0.0547,
+        "mean_distinct_2": 0.8919,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 19,
+          "syntax": 5,
+          "runtime": 17,
+          "passed": 1
+        },
+        "latency_ms_per_task": 78.96
+      },
+      "sample_prose": " the interactions between the two surfaces (this is the surface and the surface) and the surface of the surface.\nThermodynamics is the branch of physics.\nThermo",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if b[0].lower() != 'aeiou':\n        return 0\n\nif len(a) == 0:\n        return a[0] "
+    },
+    {
+      "regime": "5_temp_0.7_top_p_0.9_rep_1.15",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 0,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 0,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 89.03,
+        "mean_rep_4gram": 0.0689,
+        "mean_distinct_2": 0.8484,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 131.54,
+        "base_code_syntax_valid_rate": 0.5833
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 32.43,
+        "mean_rep_4gram": 0.0134,
+        "mean_distinct_2": 0.9136,
+        "syntax_valid_rate": 0.881,
+        "executable_pass_rate": 0.0,
+        "passed_count": 0,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 16,
+          "syntax": 5,
+          "runtime": 21
+        },
+        "latency_ms_per_task": 97.68
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a given framework. Thermodynamics is a branch of physics that deals with the development of biologi",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(b) <= 1:\n        return a\n\nmerged_list = b\n\nresult = []\n    i = 0\n    while"
+    },
+    {
+      "regime": "6_combined_sampling_rep_controls",
+      "config": {
+        "max_new_tokens": 96,
+        "temperature": 0.7,
+        "top_k": 50,
+        "top_p": 0.9,
+        "repetition_penalty": 1.15,
+        "no_repeat_ngram_size": 4,
+        "do_sample": true,
+        "stop_on_eos": true
+      },
+      "base_prose_and_code": {
+        "mean_completion_tokens": 91.03,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.8912,
+        "output_diversity_unique_ratio": 1.0,
+        "latency_ms_per_prompt": 145.78,
+        "base_code_syntax_valid_rate": 0.3333
+      },
+      "hidden_eval_code": {
+        "mean_completion_tokens": 29.14,
+        "mean_rep_4gram": 0.0,
+        "mean_distinct_2": 0.9415,
+        "syntax_valid_rate": 0.6667,
+        "executable_pass_rate": 0.0238,
+        "passed_count": 1,
+        "total_tasks": 42,
+        "failure_buckets": {
+          "logical": 15,
+          "syntax": 14,
+          "runtime": 12,
+          "passed": 1
+        },
+        "latency_ms_per_task": 80.61
+      },
+      "sample_prose": " the interactions between physical and chemical processes in a given state. Thermodynamically, a mechanism of interacting with the environment is the same as an",
+      "sample_code": "def merge_sorted(a: list[int], b: list[int]) -> list[int]:\n    \"\"\"Merge two sorted lists into one sorted list.\"\"\"\n    if len(b) <= 1:\n        return a\n\nmerged_list = b\n\nresult = []\n    i = 0\n    while"
+    }
+  ]
+}

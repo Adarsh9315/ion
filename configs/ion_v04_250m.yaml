@@ -1,0 +1,38 @@
+# ION Base v0.4 — 250M-Token MHA-8 Control Experiment (Identical v0.3 Architecture, Corpus, Tokenizer, Seed)
+model:
+  name: "ion-30m-v0.4-250m"
+  vocab_size: 16000
+  context_length: 512
+  d_model: 512
+  n_layers: 6
+  n_heads: 8
+  n_kv_heads: 8
+  d_ff: 1664
+  rope_theta: 10000.0
+  rms_norm_eps: 1.0e-6
+  dropout: 0.0
+  bias: false
+  tie_word_embeddings: true
+  init_std: 0.02
+
+training:
+  seed: 42
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4   # 32 * 512 = 16,384 tokens / step
+  max_steps: 15259                 # 15,259 * 16,384 = 250,003,456 token updates (~2.44 epochs)
+  learning_rate: 6.0e-4
+  min_learning_rate: 6.0e-5
+  warmup_steps: 200
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  mixed_precision: "auto"          # BF16 on RTX 3070
+  eval_interval: 500
+  eval_steps: 40
+  log_interval: 100
+  save_interval: 1000
+  early_stopping_patience: null
+  max_vram_gb: 7.5
+  max_temp_c: 86
+  milestone_steps: [1526, 3052, 6104, 9155, 12207, 15259]

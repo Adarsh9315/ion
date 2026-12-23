@@ -44,6 +44,7 @@ class TrainConfig:
     early_stopping_patience: int | None = None
     max_vram_gb: float = 7.5
     max_temp_c: int = 88
+    milestone_steps: list[int] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -133,6 +134,13 @@ class IONTrainer:
         self.best_val_loss: float = float("inf")
         self.history: list[dict[str, Any]] = []
 
+    def _data_rng_extra(self) -> dict[str, Any]:
+        owner = getattr(self.get_batch, "__self__", None)
+        rng = getattr(owner, "rng", None)
+        if rng is not None and hasattr(rng, "bit_generator"):
+            return {"data_rng_state": rng.bit_generator.state}
+        return {}
+
     def resume(self, checkpoint_path: str | Path) -> int:
         """Restore model, optimizer, scaler, step, and RNG state from checkpoint."""
         loaded_model, ckpt = load_checkpoint(checkpoint_path, device=self.device, restore_rng=True)
@@ -144,6 +152,12 @@ class IONTrainer:
         self.step = int(ckpt.get("step", 0))
         if ckpt.get("best_val_loss") is not None:
             self.best_val_loss = float(ckpt["best_val_loss"])
+        extra = ckpt.get("extra") or {}
+        if "data_rng_state" in extra:
+            owner = getattr(self.get_batch, "__self__", None)
+            rng = getattr(owner, "rng", None)
+            if rng is not None and hasattr(rng, "bit_generator"):
+                rng.bit_generator.state = extra["data_rng_state"]
         return self.step
 
     @torch.no_grad()
@@ -178,6 +192,7 @@ class IONTrainer:
             torch.cuda.reset_peak_memory_stats(self.device)
 
         start_step = self.step
+        milestone_set = set(self.config.milestone_steps or [])
         t0 = time.perf_counter()
         last_train_loss = float("nan")
         last_val_loss: float | None = None
@@ -270,6 +285,7 @@ class IONTrainer:
                         step=self.step,
                         best_val_loss=self.best_val_loss,
                         train_config=self.config.to_dict(),
+                        extra=self._data_rng_extra(),
                     )
                 else:
                     no_improve_evals += 1
@@ -312,6 +328,19 @@ class IONTrainer:
                     step=self.step,
                     best_val_loss=self.best_val_loss,
                     train_config=self.config.to_dict(),
+                    extra=self._data_rng_extra(),
+                )
+
+            if self.step in milestone_set:
+                save_checkpoint(
+                    self.checkpoint_dir / "milestones" / f"step_{self.step:05d}.pt",
+                    self.model,
+                    optimizer=None,
+                    scaler=None,
+                    step=self.step,
+                    best_val_loss=self.best_val_loss,
+                    train_config=self.config.to_dict(),
+                    extra={"exposed_tokens": self.step * tokens_this_step, "last_train_loss": last_train_loss},
                 )
 
             if (
@@ -328,6 +357,7 @@ class IONTrainer:
                     step=self.step,
                     best_val_loss=self.best_val_loss,
                     train_config=self.config.to_dict(),
+                    extra=self._data_rng_extra(),
                 )
                 if verbose:
                     print(
